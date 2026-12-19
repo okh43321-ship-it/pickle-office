@@ -1436,8 +1436,8 @@
 
   const thumbCount = TIPS.filter(t => t.thumb).length;
   const photoCount = OUTFITS.reduce((a, b) => a + b.images.length, 0) + thumbCount;
-  const shortUpdated = String(LAST_UPDATED).replace(/^\d{4}-/, "");
-  updatePill.textContent = `${shortUpdated} · 사진 ${photoCount}장`;
+  const shortUpdated = String(LAST_UPDATED).replace(/^\d{4}-/, "").split(" ")[0];
+  updatePill.textContent = `업데이트 ${shortUpdated} · 사진 ${photoCount}장`;
   updatePill.setAttribute("title", `마지막 업데이트 ${LAST_UPDATED}`);
   updatePill.addEventListener("click", () => switchTab("updates"));
 
