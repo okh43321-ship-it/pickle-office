@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꿀팁 · 착장 모음집</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface-2: #f1efe9;
+    --text: #18181b;
+    --muted: #6b7280;
+    --border: #e5e2da;
+    --accent: #1e3a5f;
+    --accent-soft: #e8eef5;
+    --warm: #b34e22;
+    --warm-soft: #fbefe9;
+    --star: #ca8a04;
+    --shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214;
+      --surface: #1c1c20;
+      --surface-2: #26262b;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2e2e35;
+      --accent: #7aa7e0;
+      --accent-soft: #1e2a3b;
+      --warm: #f08a5d;
+      --warm-soft: #31211b;
+      --star: #facc15;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  body {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+    min-width: 0;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .update-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 11px;
+    min-height: 32px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-box input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 40px 10px 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-ico {
+    position: absolute;
+    left: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+  }
+  .clear-btn {
+    position: absolute;
+    right: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+    padding: 8px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .web-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .web-bar:active { opacity: 0.82; }
+  .web-bar .wb-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.82;
+  }
+  @media (prefers-color-scheme: dark) {
+    .web-bar { color: #121214; }
+  }
+  .main-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .main-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 4px;
+    min-height: 44px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .main-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── 분류 탐색: 2단(대분류 → 소분류), 전부 펼쳐 보이게 ── */
+  .cat-browser {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px 8px;
+    margin-bottom: 8px;
+  }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    min-height: 26px;
+  }
+  .cat-head-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .cat-reset {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 4px 10px;
+    min-height: 30px;
+    cursor: pointer;
+    display: none;
+  }
+  .cat-reset.show { display: inline-flex; align-items: center; }
+  .cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip .hi { font-size: 13px; line-height: 1; }
+  .chip .cnt {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.6;
+    margin-left: 1px;
+  }
+  .chip:active { opacity: 0.75; }
+  .cat-chip.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .cat-chip.active .cnt { opacity: 0.9; }
+  .sub-wrap {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+  .crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .crumb .sep { color: var(--muted); font-weight: 500; }
+  .crumb .cur { color: var(--warm); }
+  .sub-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sub-chip.active {
+    background: var(--warm);
+    border-color: var(--warm);
+    color: #ffffff;
+  }
+  .sub-chip.active .cnt { opacity: 0.9; }
+
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 4px 2px 10px;
+    min-height: 32px;
+  }
+  .meta-left {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .meta-left b { color: var(--text); }
+  .sort-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 5px 10px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1000px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .img-count {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .card-body {
+    padding: 12px 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    min-width: 0;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge.cafe-b { background: var(--accent-soft); color: var(--accent); }
+  .badge.cafe-d { background: var(--warm-soft); color: var(--warm); }
+  .badge.grp { background: var(--accent-soft); color: var(--accent); }
+  .star-btn {
+    border: none;
+    background: none;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 6px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    margin: -6px -6px -6px 0;
+  }
+  .star-btn.on { color: var(--star); }
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  details.orig {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  details.orig summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    user-select: none;
+  }
+  details.orig summary::-webkit-details-marker { display: none; }
+  details.orig summary::before { content: "▸"; font-size: 10px; }
+  details.orig[open] summary::before { content: "▾"; }
+  details.orig .orig-body {
+    margin-top: 2px;
+    padding: 6px 8px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    word-break: keep-all;
+    user-select: text;
+  }
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .author-date {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 8px;
+  }
+  .load-more {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 18px auto 6px;
+    padding: 12px 16px;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tl-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .tl-ver {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .tl-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tl-detail {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .empty {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Lightbox */
+  .lb {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 16px;
+  }
+  .lb.open { display: flex; }
+  .lb img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lb-bar {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+    font-size: 13px;
+  }
+  .lb-btn {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+  .my-size-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .my-size-box b {
+    color: var(--text);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cat-chip.active, .sub-chip.active { color: #121214; }
+    .chip:active { opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <h1>꿀팁 · 착장 모음집</h1>
+      <button class="update-pill" id="updatePill" type="button"></button>
+    </div>
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input id="searchInput" type="search" placeholder="검색: 제목·요약·분류·브랜드·작성자">
+      <button class="clear-btn" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+  </header>
+  <nav class="main-tabs">
+    <button class="main-tab active" data-tab="tips" type="button">꿀팁 479</button>
+    <button class="main-tab" data-tab="outfits" type="button">착장 44</button>
+    <button class="main-tab" data-tab="bookmarks" type="button">★ 북마크</button>
+    <button class="main-tab" data-tab="updates" type="button">업데이트</button>
+  </nav>
+
+  <div id="filterArea">
+    <div class="cat-browser" id="catBrowser">
+      <div class="cat-head">
+        <span class="cat-head-title">분류 — 누르면 소분류가 펼쳐져요</span>
+        <button class="cat-reset" id="catReset" type="button">↺ 전체 보기</button>
+      </div>
+      <div class="cat-grid" id="catRow"></div>
+      <div class="sub-wrap" id="subWrap" style="display:none">
+        <div class="crumb" id="crumb"></div>
+        <div class="sub-grid" id="subRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-bar" id="metaBar"></div>
+  <div id="contentArea"></div>
+</div>
+
+<div class="lb" id="lightbox">
+  <button class="lb-btn lb-close" id="lbClose" type="button">닫기 ✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-bar">
+    <button class="lb-btn" id="lbPrev" type="button">◀ 이전</button>
+    <span id="lbCounter">1 / 1</span>
+    <button class="lb-btn" id="lbNext" type="button">다음 ▶</button>
+  </div>
+</div>
+
+<div id="staticLinkPool" style="display:none" aria-hidden="true">
+<a class="open-link" id="lnk-outfit-1" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1916369">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-2" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1917898">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-3" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1913981">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-4" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1912294">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-5" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1870433">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-6" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1914077">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-7" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1904173">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-8" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1908442">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-9" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1883360">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-10" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1913764">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-11" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1918863">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-12" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1906551">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-13" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1901316">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-14" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1903810">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-15" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1858558">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-16" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1875438">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-17" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1876127">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-18" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1876015">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-19" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1871505">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-20" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1885273">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-21" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1914156">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-22" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1899099">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-23" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1890831">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-24" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1876079">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-25" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1885119">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-26" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1874629">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-27" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1891719">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-28" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1894507">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-29" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1910198">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-30" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1875803">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-31" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1886049">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-32" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1892443">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-33" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1883575">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-34" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1871523">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-35" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1902352">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-36" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1891055">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-37" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1906050">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-38" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1892219">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-39" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1898180">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-40" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1910453">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-41" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1872041">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-42" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1921332">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-43" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1921946">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-outfit-44" href="https://m.cafe.naver.com/ca-fe/web/cafes/27877258/articles/1885799">카페 원문 보기 →</a>
+<a class="open-link" id="lnk-tip-1-0" href="https://cafe.naver.com/dieselmania/39341137">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-2-0" href="https://cafe.naver.com/dieselmania/37037019">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-3-0" href="https://cafe.naver.com/dieselmania/36618811">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-4-0" href="https://cafe.naver.com/dieselmania/33921362">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-5-0" href="https://cafe.naver.com/dieselmania/32910790">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-6-0" href="https://cafe.naver.com/dieselmania/32564498">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-7-0" href="https://cafe.naver.com/dieselmania/31678357">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-8-0" href="https://cafe.naver.com/dieselmania/30820461">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-9-0" href="https://cafe.naver.com/dieselmania/29972569">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-10-0" href="https://cafe.naver.com/dieselmania/47398557">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-11-0" href="https://cafe.naver.com/coredenim/1823181">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-12-0" href="https://cafe.naver.com/dieselmania/45605554">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-13-0" href="https://cafe.naver.com/dieselmania/45144432">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-14-0" href="https://cafe.naver.com/dieselmania/40780897">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-15-0" href="https://cafe.naver.com/dieselmania/40356797">원문 1 →</a>
+<a class="open-link" id="lnk-tip-15-1" href="https://cafe.naver.com/dieselmania/40138238">원문 2 →</a>
+<a class="open-link" id="lnk-tip-16-0" href="https://cafe.naver.com/dieselmania/39308954">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-17-0" href="https://cafe.naver.com/dieselmania/33992358">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-18-0" href="https://cafe.naver.com/coredenim/428956">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-19-0" href="https://cafe.naver.com/dieselmania/31477759">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-20-0" href="https://cafe.naver.com/dieselmania/19725526">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-21-0" href="https://cafe.naver.com/dieselmania/46771323">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-22-0" href="https://cafe.naver.com/dieselmania/40759919">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-23-0" href="https://cafe.naver.com/dieselmania/39906515">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-24-0" href="https://cafe.naver.com/dieselmania/38941486">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-25-0" href="https://cafe.naver.com/dieselmania/37969942">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-26-0" href="https://cafe.naver.com/dieselmania/33472609">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-27-0" href="https://cafe.naver.com/dieselmania/32788308">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-28-0" href="https://cafe.naver.com/dieselmania/32281138">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-29-0" href="https://cafe.naver.com/coredenim/1811513">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-30-0" href="https://cafe.naver.com/coredenim/1634662">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-31-0" href="https://cafe.naver.com/coredenim/1377272">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-32-0" href="https://cafe.naver.com/coredenim/1285754">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-33-0" href="https://cafe.naver.com/dieselmania/40502311">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-34-0" href="https://cafe.naver.com/coredenim/1263421">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-35-0" href="https://cafe.naver.com/dieselmania/39923626">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-36-0" href="https://cafe.naver.com/dieselmania/39409263">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-37-0" href="https://cafe.naver.com/dieselmania/39265363">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-38-0" href="https://cafe.naver.com/coredenim/1030817">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-39-0" href="https://cafe.naver.com/dieselmania/38057266">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-40-0" href="https://cafe.naver.com/dieselmania/37219127">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-41-0" href="https://cafe.naver.com/dieselmania/30920038">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-42-0" href="https://cafe.naver.com/dieselmania/30447902">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-43-0" href="https://cafe.naver.com/coredenim/1752739">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-44-0" href="https://cafe.naver.com/dieselmania/43712165">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-45-0" href="https://cafe.naver.com/dieselmania/41099583">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-46-0" href="https://cafe.naver.com/dieselmania/39404767">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-47-0" href="https://cafe.naver.com/coredenim/307806">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-48-0" href="https://cafe.naver.com/dieselmania/32069458">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-49-0" href="https://cafe.naver.com/dieselmania/31520681">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-50-0" href="https://cafe.naver.com/dieselmania/30779516">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-51-0" href="https://cafe.naver.com/coredenim/115166">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-52-0" href="https://cafe.naver.com/dieselmania/30228736">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-53-0" href="https://cafe.naver.com/dieselmania/30201905">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-54-0" href="https://cafe.naver.com/dieselmania/29985402">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-55-0" href="https://cafe.naver.com/dieselmania/47586746">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-56-0" href="https://cafe.naver.com/dieselmania/46544721">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-57-0" href="https://cafe.naver.com/dieselmania/45311668">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-58-0" href="https://cafe.naver.com/dieselmania/45282618">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-59-0" href="https://cafe.naver.com/dieselmania/44564696">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-60-0" href="https://cafe.naver.com/dieselmania/44508175">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-61-0" href="https://cafe.naver.com/coredenim/1568750">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-62-0" href="https://cafe.naver.com/coredenim/1448890">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-63-0" href="https://cafe.naver.com/dieselmania/41252660">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-64-0" href="https://cafe.naver.com/dieselmania/40845171">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-65-0" href="https://cafe.naver.com/dieselmania/40319231">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-66-0" href="https://cafe.naver.com/dieselmania/39989713">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-67-0" href="https://cafe.naver.com/coredenim/1169204">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-68-0" href="https://cafe.naver.com/dieselmania/38926209">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-69-0" href="https://cafe.naver.com/dieselmania/37958143">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-70-0" href="https://cafe.naver.com/coredenim/307798">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-71-0" href="https://cafe.naver.com/dieselmania/31445804">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-72-0" href="https://cafe.naver.com/dieselmania/47015597">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-73-0" href="https://cafe.naver.com/dieselmania/46735126">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-74-0" href="https://cafe.naver.com/dieselmania/45352780">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-75-0" href="https://cafe.naver.com/dieselmania/41788037">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-76-0" href="https://cafe.naver.com/dieselmania/38092764">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-77-0" href="https://cafe.naver.com/dieselmania/36752131">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-78-0" href="https://cafe.naver.com/dieselmania/35907321">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-79-0" href="https://cafe.naver.com/dieselmania/35894852">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-80-0" href="https://cafe.naver.com/dieselmania/33726965">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-81-0" href="https://cafe.naver.com/dieselmania/33625677">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-82-0" href="https://cafe.naver.com/dieselmania/33561003">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-83-0" href="https://cafe.naver.com/dieselmania/33420049">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-84-0" href="https://cafe.naver.com/dieselmania/33426182">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-85-0" href="https://cafe.naver.com/dieselmania/46670683">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-86-0" href="https://cafe.naver.com/dieselmania/46582545">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-87-0" href="https://cafe.naver.com/dieselmania/45219752">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-88-0" href="https://cafe.naver.com/dieselmania/40093791">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-89-0" href="https://cafe.naver.com/dieselmania/39943989">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-90-0" href="https://cafe.naver.com/dieselmania/39428687">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-91-0" href="https://cafe.naver.com/dieselmania/37799121">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-92-0" href="https://cafe.naver.com/dieselmania/30224939">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-93-0" href="https://cafe.naver.com/dieselmania/40844546">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-94-0" href="https://cafe.naver.com/dieselmania/40383792">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-95-0" href="https://cafe.naver.com/dieselmania/40323622">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-96-0" href="https://cafe.naver.com/dieselmania/39971789">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-97-0" href="https://cafe.naver.com/dieselmania/37941480">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-98-0" href="https://cafe.naver.com/dieselmania/35715909">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-99-0" href="https://cafe.naver.com/dieselmania/34276738">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-100-0" href="https://cafe.naver.com/dieselmania/33729581">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-101-0" href="https://cafe.naver.com/coredenim/1406128">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-102-0" href="https://cafe.naver.com/dieselmania/41372112">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-103-0" href="https://cafe.naver.com/coredenim/1333925">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-104-0" href="https://cafe.naver.com/coredenim/1288440">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-105-0" href="https://cafe.naver.com/coredenim/1276379">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-106-0" href="https://cafe.naver.com/dieselmania/39347597">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-107-0" href="https://cafe.naver.com/dieselmania/38755235">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-108-0" href="https://cafe.naver.com/dieselmania/38325963">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-109-0" href="https://cafe.naver.com/coredenim/1040722">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-110-0" href="https://cafe.naver.com/dieselmania/37487290">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-111-0" href="https://cafe.naver.com/dieselmania/36910025">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-112-0" href="https://cafe.naver.com/dieselmania/32738749">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-113-0" href="https://cafe.naver.com/dieselmania/31937444">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-114-0" href="https://cafe.naver.com/dieselmania/31874829">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-115-0" href="https://cafe.naver.com/dieselmania/31625810">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-116-0" href="https://cafe.naver.com/dieselmania/31605870">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-117-0" href="https://cafe.naver.com/coredenim/1348047">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-118-0" href="https://cafe.naver.com/dieselmania/36772943">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-119-0" href="https://cafe.naver.com/dieselmania/46093471">원문 1 →</a>
+<a class="open-link" id="lnk-tip-119-1" href="https://cafe.naver.com/coredenim/1693280">원문 2 →</a>
+<a class="open-link" id="lnk-tip-120-0" href="https://cafe.naver.com/dieselmania/45996516">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-121-0" href="https://cafe.naver.com/dieselmania/43872429">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-122-0" href="https://cafe.naver.com/coredenim/1622223">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-123-0" href="https://cafe.naver.com/dieselmania/43286782">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-124-0" href="https://cafe.naver.com/dieselmania/41743127">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-125-0" href="https://cafe.naver.com/coredenim/1316679">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-126-0" href="https://cafe.naver.com/coredenim/1309287">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-127-0" href="https://cafe.naver.com/coredenim/1309922">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-128-0" href="https://cafe.naver.com/coredenim/1305739">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-129-0" href="https://cafe.naver.com/dieselmania/40320648">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-130-0" href="https://cafe.naver.com/dieselmania/38611295">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-131-0" href="https://cafe.naver.com/dieselmania/18599730">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-132-0" href="https://cafe.naver.com/dieselmania/45693293">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-133-0" href="https://cafe.naver.com/dieselmania/45271447">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-134-0" href="https://cafe.naver.com/dieselmania/45219568">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-135-0" href="https://cafe.naver.com/coredenim/1730894">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-136-0" href="https://cafe.naver.com/coredenim/1730382">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-137-0" href="https://cafe.naver.com/dieselmania/44589907">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-138-0" href="https://cafe.naver.com/dieselmania/44415207">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-139-0" href="https://cafe.naver.com/coredenim/1657957">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-140-0" href="https://cafe.naver.com/coredenim/1633162">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-141-0" href="https://cafe.naver.com/dieselmania/43609275">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-142-0" href="https://cafe.naver.com/dieselmania/43527515">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-143-0" href="https://cafe.naver.com/dieselmania/43208625">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-144-0" href="https://cafe.naver.com/dieselmania/42689453">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-145-0" href="https://cafe.naver.com/coredenim/1266761">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-146-0" href="https://cafe.naver.com/dieselmania/38919249">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-147-0" href="https://cafe.naver.com/dieselmania/34408683">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-148-0" href="https://cafe.naver.com/coredenim/1866330">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-149-0" href="https://cafe.naver.com/dieselmania/45480934">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-150-0" href="https://cafe.naver.com/coredenim/1713203">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-151-0" href="https://cafe.naver.com/dieselmania/39152359">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-152-0" href="https://cafe.naver.com/coredenim/956410">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-153-0" href="https://cafe.naver.com/coredenim/888566">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-154-0" href="https://cafe.naver.com/dieselmania/36991251">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-155-0" href="https://cafe.naver.com/coredenim/734299">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-156-0" href="https://cafe.naver.com/coredenim/621699">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-157-0" href="https://cafe.naver.com/dieselmania/33916439">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-158-0" href="https://cafe.naver.com/dieselmania/30956121">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-159-0" href="https://cafe.naver.com/coredenim/96341">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-160-0" href="https://cafe.naver.com/coredenim/1778910">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-161-0" href="https://cafe.naver.com/dieselmania/44327176">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-162-0" href="https://cafe.naver.com/coredenim/1600988">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-163-0" href="https://cafe.naver.com/coredenim/1502692">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-164-0" href="https://cafe.naver.com/coredenim/1169974">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-165-0" href="https://cafe.naver.com/dieselmania/35479762">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-166-0" href="https://cafe.naver.com/coredenim/1563068">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-167-0" href="https://cafe.naver.com/coredenim/1489794">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-168-0" href="https://cafe.naver.com/dieselmania/40632615">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-169-0" href="https://cafe.naver.com/dieselmania/39352486">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-170-0" href="https://cafe.naver.com/dieselmania/37725106">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-171-0" href="https://cafe.naver.com/dieselmania/46144610">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-172-0" href="https://cafe.naver.com/dieselmania/43444310">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-173-0" href="https://cafe.naver.com/coredenim/1484267">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-174-0" href="https://cafe.naver.com/coredenim/1859904">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-175-0" href="https://cafe.naver.com/dieselmania/39731280">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-176-0" href="https://cafe.naver.com/coredenim/1615784">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-177-0" href="https://cafe.naver.com/coredenim/1214515">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-178-0" href="https://cafe.naver.com/dieselmania/47030647">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-179-0" href="https://cafe.naver.com/dieselmania/46737506">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-180-0" href="https://cafe.naver.com/coredenim/1608309">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-181-0" href="https://cafe.naver.com/dieselmania/43503255">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-182-0" href="https://cafe.naver.com/dieselmania/43422471">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-183-0" href="https://cafe.naver.com/coredenim/1485252">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-184-0" href="https://cafe.naver.com/coredenim/1475658">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-185-0" href="https://cafe.naver.com/coredenim/1417645">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-186-0" href="https://cafe.naver.com/coredenim/1286219">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-187-0" href="https://cafe.naver.com/dieselmania/39978467">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-188-0" href="https://cafe.naver.com/dieselmania/39843535">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-189-0" href="https://cafe.naver.com/dieselmania/39454318">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-190-0" href="https://cafe.naver.com/coredenim/729640">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-191-0" href="https://cafe.naver.com/coredenim/655030">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-192-0" href="https://cafe.naver.com/dieselmania/31536954">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-193-0" href="https://cafe.naver.com/dieselmania/27532925">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-194-0" href="https://cafe.naver.com/dieselmania/25164214">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-195-0" href="https://cafe.naver.com/dieselmania/44321354">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-196-0" href="https://cafe.naver.com/dieselmania/43895325">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-197-0" href="https://cafe.naver.com/coredenim/1628652">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-198-0" href="https://cafe.naver.com/coredenim/1563908">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-199-0" href="https://cafe.naver.com/coredenim/1558256">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-200-0" href="https://cafe.naver.com/coredenim/1542931">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-201-0" href="https://cafe.naver.com/coredenim/1540482">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-202-0" href="https://cafe.naver.com/coredenim/1487992">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-203-0" href="https://cafe.naver.com/coredenim/1448737">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-204-0" href="https://cafe.naver.com/coredenim/1418287">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-205-0" href="https://cafe.naver.com/coredenim/1273376">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-206-0" href="https://cafe.naver.com/coredenim/1264028">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-207-0" href="https://cafe.naver.com/coredenim/1213216">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-208-0" href="https://cafe.naver.com/dieselmania/39738191">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-209-0" href="https://cafe.naver.com/coredenim/198863">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-210-0" href="https://cafe.naver.com/coredenim/1884437">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-211-0" href="https://cafe.naver.com/dieselmania/46987294">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-212-0" href="https://cafe.naver.com/coredenim/1684551">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-213-0" href="https://cafe.naver.com/dieselmania/42902776">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-214-0" href="https://cafe.naver.com/dieselmania/46106053">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-215-0" href="https://cafe.naver.com/coredenim/1804868">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-216-0" href="https://cafe.naver.com/dieselmania/45605573">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-217-0" href="https://cafe.naver.com/coredenim/1453477">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-218-0" href="https://cafe.naver.com/coredenim/1299395">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-219-0" href="https://cafe.naver.com/dieselmania/40452023">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-220-0" href="https://cafe.naver.com/dieselmania/40145871">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-221-0" href="https://cafe.naver.com/dieselmania/39944029">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-222-0" href="https://cafe.naver.com/dieselmania/38890065">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-223-0" href="https://cafe.naver.com/dieselmania/36672302">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-224-0" href="https://cafe.naver.com/dieselmania/36507860">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-225-0" href="https://cafe.naver.com/dieselmania/36110770">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-226-0" href="https://cafe.naver.com/dieselmania/35993989">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-227-0" href="https://cafe.naver.com/dieselmania/32990236">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-228-0" href="https://cafe.naver.com/dieselmania/31536791">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-229-0" href="https://cafe.naver.com/dieselmania/31228745">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-230-0" href="https://cafe.naver.com/dieselmania/25773667">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-231-0" href="https://cafe.naver.com/dieselmania/46761319">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-232-0" href="https://cafe.naver.com/coredenim/1590839">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-233-0" href="https://cafe.naver.com/dieselmania/42711133">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-234-0" href="https://cafe.naver.com/dieselmania/41365074">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-235-0" href="https://cafe.naver.com/coredenim/1310011">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-236-0" href="https://cafe.naver.com/coredenim/1305028">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-237-0" href="https://cafe.naver.com/dieselmania/40576071">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-238-0" href="https://cafe.naver.com/dieselmania/40560913">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-239-0" href="https://cafe.naver.com/dieselmania/40318722">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-240-0" href="https://cafe.naver.com/dieselmania/39810585">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-241-0" href="https://cafe.naver.com/coredenim/169286">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-242-0" href="https://cafe.naver.com/coredenim/86229">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-243-0" href="https://cafe.naver.com/dieselmania/43117946">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-244-0" href="https://cafe.naver.com/coredenim/1411445">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-245-0" href="https://cafe.naver.com/coredenim/1400512">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-246-0" href="https://cafe.naver.com/coredenim/1390079">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-247-0" href="https://cafe.naver.com/coredenim/1249016">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-248-0" href="https://cafe.naver.com/dieselmania/32259820">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-249-0" href="https://cafe.naver.com/dieselmania/31966928">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-250-0" href="https://cafe.naver.com/dieselmania/31577605">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-251-0" href="https://cafe.naver.com/dieselmania/30671862">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-252-0" href="https://cafe.naver.com/coredenim/101301">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-253-0" href="https://cafe.naver.com/dieselmania/47038385">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-254-0" href="https://cafe.naver.com/coredenim/1600966">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-255-0" href="https://cafe.naver.com/coredenim/1563804">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-256-0" href="https://cafe.naver.com/dieselmania/43047443">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-257-0" href="https://cafe.naver.com/dieselmania/41469959">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-258-0" href="https://cafe.naver.com/dieselmania/40837147">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-259-0" href="https://cafe.naver.com/coredenim/1303108">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-260-0" href="https://cafe.naver.com/coredenim/1296430">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-261-0" href="https://cafe.naver.com/dieselmania/39738342">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-262-0" href="https://cafe.naver.com/coredenim/1024635">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-263-0" href="https://cafe.naver.com/coredenim/330526">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-264-0" href="https://cafe.naver.com/coredenim/324661">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-265-0" href="https://cafe.naver.com/dieselmania/32311118">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-266-0" href="https://cafe.naver.com/dieselmania/30687923">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-267-0" href="https://cafe.naver.com/dieselmania/45942112">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-268-0" href="https://cafe.naver.com/dieselmania/43373717">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-269-0" href="https://cafe.naver.com/dieselmania/43072277">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-270-0" href="https://cafe.naver.com/coredenim/1321420">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-271-0" href="https://cafe.naver.com/coredenim/1319295">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-272-0" href="https://cafe.naver.com/dieselmania/39226275">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-273-0" href="https://cafe.naver.com/coredenim/383680">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-274-0" href="https://cafe.naver.com/dieselmania/33090405">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-275-0" href="https://cafe.naver.com/dieselmania/32718122">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-276-0" href="https://cafe.naver.com/dieselmania/31675608">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-277-0" href="https://cafe.naver.com/dieselmania/46912821">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-278-0" href="https://cafe.naver.com/coredenim/1713249">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-279-0" href="https://cafe.naver.com/coredenim/1212958">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-280-0" href="https://cafe.naver.com/coredenim/1021866">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-281-0" href="https://cafe.naver.com/dieselmania/33908020">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-282-0" href="https://cafe.naver.com/dieselmania/31656985">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-283-0" href="https://cafe.naver.com/dieselmania/43837348">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-284-0" href="https://cafe.naver.com/dieselmania/42925147">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-285-0" href="https://cafe.naver.com/coredenim/1476241">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-286-0" href="https://cafe.naver.com/dieselmania/41663321">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-287-0" href="https://cafe.naver.com/coredenim/1313928">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-288-0" href="https://cafe.naver.com/dieselmania/40390440">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-289-0" href="https://cafe.naver.com/dieselmania/40356583">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-290-0" href="https://cafe.naver.com/dieselmania/40181951">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-291-0" href="https://cafe.naver.com/dieselmania/39775738">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-292-0" href="https://cafe.naver.com/dieselmania/39649866">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-293-0" href="https://cafe.naver.com/dieselmania/39097034">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-294-0" href="https://cafe.naver.com/dieselmania/38922427">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-295-0" href="https://cafe.naver.com/dieselmania/38550260">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-296-0" href="https://cafe.naver.com/dieselmania/37914584">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-297-0" href="https://cafe.naver.com/coredenim/100313">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-298-0" href="https://cafe.naver.com/coredenim/1796150">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-299-0" href="https://cafe.naver.com/coredenim/1737784">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-300-0" href="https://cafe.naver.com/coredenim/1549355">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-301-0" href="https://cafe.naver.com/coredenim/1496700">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-302-0" href="https://cafe.naver.com/dieselmania/42165857">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-303-0" href="https://cafe.naver.com/dieselmania/41820352">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-304-0" href="https://cafe.naver.com/dieselmania/41475204">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-305-0" href="https://cafe.naver.com/coredenim/1374533">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-306-0" href="https://cafe.naver.com/dieselmania/41315143">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-307-0" href="https://cafe.naver.com/dieselmania/40703307">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-308-0" href="https://cafe.naver.com/dieselmania/40184912">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-309-0" href="https://cafe.naver.com/coredenim/1221161">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-310-0" href="https://cafe.naver.com/dieselmania/39687236">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-311-0" href="https://cafe.naver.com/dieselmania/39673637">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-312-0" href="https://cafe.naver.com/dieselmania/36817642">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-313-0" href="https://cafe.naver.com/coredenim/836681">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-314-0" href="https://cafe.naver.com/coredenim/823153">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-315-0" href="https://cafe.naver.com/coredenim/806464">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-316-0" href="https://cafe.naver.com/coredenim/802735">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-317-0" href="https://cafe.naver.com/coredenim/797874">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-318-0" href="https://cafe.naver.com/dieselmania/36448247">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-319-0" href="https://cafe.naver.com/coredenim/727997">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-320-0" href="https://cafe.naver.com/coredenim/638668">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-321-0" href="https://cafe.naver.com/coredenim/628765">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-322-0" href="https://cafe.naver.com/coredenim/564492">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-323-0" href="https://cafe.naver.com/coredenim/525329">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-324-0" href="https://cafe.naver.com/dieselmania/33969686">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-325-0" href="https://cafe.naver.com/coredenim/433548">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-326-0" href="https://cafe.naver.com/coredenim/336349">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-327-0" href="https://cafe.naver.com/coredenim/328551">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-328-0" href="https://cafe.naver.com/coredenim/297859">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-329-0" href="https://cafe.naver.com/coredenim/291391">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-330-0" href="https://cafe.naver.com/coredenim/259588">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-331-0" href="https://cafe.naver.com/coredenim/234480">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-332-0" href="https://cafe.naver.com/coredenim/226584">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-333-0" href="https://cafe.naver.com/dieselmania/30647877">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-334-0" href="https://cafe.naver.com/dieselmania/30496414">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-335-0" href="https://cafe.naver.com/coredenim/102734">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-336-0" href="https://cafe.naver.com/coredenim/102726">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-337-0" href="https://cafe.naver.com/dieselmania/30202123">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-338-0" href="https://cafe.naver.com/dieselmania/29861397">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-339-0" href="https://cafe.naver.com/coredenim/78200">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-340-0" href="https://cafe.naver.com/coredenim/1879235">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-341-0" href="https://cafe.naver.com/dieselmania/46921778">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-342-0" href="https://cafe.naver.com/coredenim/1714219">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-343-0" href="https://cafe.naver.com/dieselmania/43479271">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-344-0" href="https://cafe.naver.com/coredenim/1571305">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-345-0" href="https://cafe.naver.com/coredenim/1406198">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-346-0" href="https://cafe.naver.com/coredenim/1309999">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-347-0" href="https://cafe.naver.com/dieselmania/39605067">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-348-0" href="https://cafe.naver.com/coredenim/322408">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-349-0" href="https://cafe.naver.com/coredenim/277996">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-350-0" href="https://cafe.naver.com/coredenim/277557">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-351-0" href="https://cafe.naver.com/dieselmania/32341297">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-352-0" href="https://cafe.naver.com/dieselmania/30617726">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-353-0" href="https://cafe.naver.com/coredenim/1624881">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-354-0" href="https://cafe.naver.com/coredenim/1556033">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-355-0" href="https://cafe.naver.com/coredenim/1388300">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-356-0" href="https://cafe.naver.com/coredenim/1319343">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-357-0" href="https://cafe.naver.com/dieselmania/40213443">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-358-0" href="https://cafe.naver.com/coredenim/811547">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-359-0" href="https://cafe.naver.com/coredenim/784376">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-360-0" href="https://cafe.naver.com/coredenim/763123">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-361-0" href="https://cafe.naver.com/coredenim/747391">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-362-0" href="https://cafe.naver.com/coredenim/709866">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-363-0" href="https://cafe.naver.com/coredenim/679451">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-364-0" href="https://cafe.naver.com/coredenim/590177">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-365-0" href="https://cafe.naver.com/coredenim/485993">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-366-0" href="https://cafe.naver.com/dieselmania/26597740">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-367-0" href="https://cafe.naver.com/coredenim/1740494">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-368-0" href="https://cafe.naver.com/dieselmania/43908149">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-369-0" href="https://cafe.naver.com/coredenim/1589138">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-370-0" href="https://cafe.naver.com/coredenim/1580039">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-371-0" href="https://cafe.naver.com/coredenim/1579808">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-372-0" href="https://cafe.naver.com/coredenim/1571631">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-373-0" href="https://cafe.naver.com/coredenim/1426969">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-374-0" href="https://cafe.naver.com/coredenim/1399453">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-375-0" href="https://cafe.naver.com/coredenim/1388818">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-376-0" href="https://cafe.naver.com/coredenim/1308561">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-377-0" href="https://cafe.naver.com/coredenim/1294352">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-378-0" href="https://cafe.naver.com/coredenim/1290409">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-379-0" href="https://cafe.naver.com/coredenim/1129991">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-380-0" href="https://cafe.naver.com/coredenim/616855">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-381-0" href="https://cafe.naver.com/coredenim/577572">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-382-0" href="https://cafe.naver.com/coredenim/373059">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-383-0" href="https://cafe.naver.com/dieselmania/30993040">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-384-0" href="https://cafe.naver.com/dieselmania/30094511">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-385-0" href="https://cafe.naver.com/dieselmania/29974701">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-386-0" href="https://cafe.naver.com/dieselmania/29919603">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-387-0" href="https://cafe.naver.com/dieselmania/18732772">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-388-0" href="https://cafe.naver.com/coredenim/1458862">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-389-0" href="https://cafe.naver.com/coredenim/1310026">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-390-0" href="https://cafe.naver.com/coredenim/1262181">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-391-0" href="https://cafe.naver.com/dieselmania/40206729">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-392-0" href="https://cafe.naver.com/dieselmania/33384133">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-393-0" href="https://cafe.naver.com/coredenim/217492">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-394-0" href="https://cafe.naver.com/dieselmania/47506611">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-395-0" href="https://cafe.naver.com/dieselmania/46494694">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-396-0" href="https://cafe.naver.com/coredenim/1694816">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-397-0" href="https://cafe.naver.com/dieselmania/43802621">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-398-0" href="https://cafe.naver.com/coredenim/1431378">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-399-0" href="https://cafe.naver.com/dieselmania/41364290">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-400-0" href="https://cafe.naver.com/coredenim/1308523">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-401-0" href="https://cafe.naver.com/coredenim/1232998">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-402-0" href="https://cafe.naver.com/dieselmania/39991781">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-403-0" href="https://cafe.naver.com/dieselmania/39956519">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-404-0" href="https://cafe.naver.com/dieselmania/39645565">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-405-0" href="https://cafe.naver.com/dieselmania/39561069">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-406-0" href="https://cafe.naver.com/dieselmania/39149692">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-407-0" href="https://cafe.naver.com/dieselmania/38877263">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-408-0" href="https://cafe.naver.com/coredenim/1063656">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-409-0" href="https://cafe.naver.com/dieselmania/38397671">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-410-0" href="https://cafe.naver.com/dieselmania/38391935">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-411-0" href="https://cafe.naver.com/dieselmania/36659437">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-412-0" href="https://cafe.naver.com/dieselmania/36593868">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-413-0" href="https://cafe.naver.com/dieselmania/33799769">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-414-0" href="https://cafe.naver.com/dieselmania/32181664">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-415-0" href="https://cafe.naver.com/dieselmania/45466649">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-416-0" href="https://cafe.naver.com/dieselmania/43883380">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-417-0" href="https://cafe.naver.com/coredenim/1561276">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-418-0" href="https://cafe.naver.com/coredenim/1506111">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-419-0" href="https://cafe.naver.com/dieselmania/40021236">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-420-0" href="https://cafe.naver.com/coredenim/1214698">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-421-0" href="https://cafe.naver.com/coredenim/1190232">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-422-0" href="https://cafe.naver.com/dieselmania/32013877">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-423-0" href="https://cafe.naver.com/dieselmania/30969264">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-424-0" href="https://cafe.naver.com/dieselmania/30935084">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-425-0" href="https://cafe.naver.com/dieselmania/30926902">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-426-0" href="https://cafe.naver.com/coredenim/1780397">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-427-0" href="https://cafe.naver.com/coredenim/1720548">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-428-0" href="https://cafe.naver.com/coredenim/1569159">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-429-0" href="https://cafe.naver.com/coredenim/1441309">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-430-0" href="https://cafe.naver.com/dieselmania/40145301">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-431-0" href="https://cafe.naver.com/dieselmania/39596812">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-432-0" href="https://cafe.naver.com/dieselmania/39568783">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-433-0" href="https://cafe.naver.com/dieselmania/39285033">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-434-0" href="https://cafe.naver.com/coredenim/882901">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-435-0" href="https://cafe.naver.com/coredenim/852250">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-436-0" href="https://cafe.naver.com/dieselmania/36612743">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-437-0" href="https://cafe.naver.com/coredenim/459991">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-438-0" href="https://cafe.naver.com/coredenim/307794">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-439-0" href="https://cafe.naver.com/dieselmania/30446410">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-440-0" href="https://cafe.naver.com/dieselmania/46318413">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-441-0" href="https://cafe.naver.com/dieselmania/46166572">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-442-0" href="https://cafe.naver.com/dieselmania/46158633">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-443-0" href="https://cafe.naver.com/dieselmania/44637252">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-444-0" href="https://cafe.naver.com/coredenim/1602371">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-445-0" href="https://cafe.naver.com/coredenim/1598437">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-446-0" href="https://cafe.naver.com/coredenim/1558392">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-447-0" href="https://cafe.naver.com/dieselmania/40093853">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-448-0" href="https://cafe.naver.com/dieselmania/40031153">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-449-0" href="https://cafe.naver.com/dieselmania/39777424">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-450-0" href="https://cafe.naver.com/dieselmania/39253323">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-451-0" href="https://cafe.naver.com/coredenim/1110214">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-452-0" href="https://cafe.naver.com/dieselmania/38964505">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-453-0" href="https://cafe.naver.com/coredenim/880549">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-454-0" href="https://cafe.naver.com/dieselmania/43116218">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-455-0" href="https://cafe.naver.com/dieselmania/39805661">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-456-0" href="https://cafe.naver.com/dieselmania/32945399">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-457-0" href="https://cafe.naver.com/dieselmania/46791302">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-458-0" href="https://cafe.naver.com/coredenim/1290157">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-459-0" href="https://cafe.naver.com/dieselmania/40304962">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-460-0" href="https://cafe.naver.com/coredenim/1250347">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-461-0" href="https://cafe.naver.com/dieselmania/38729579">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-462-0" href="https://cafe.naver.com/dieselmania/32963591">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-463-0" href="https://cafe.naver.com/coredenim/1781549">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-464-0" href="https://cafe.naver.com/dieselmania/43043306">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-465-0" href="https://cafe.naver.com/dieselmania/38391676">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-466-0" href="https://cafe.naver.com/coredenim/120855">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-467-0" href="https://cafe.naver.com/dieselmania/30688832">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-468-0" href="https://cafe.naver.com/dieselmania/45395897">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-469-0" href="https://cafe.naver.com/coredenim/1746011">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-470-0" href="https://cafe.naver.com/coredenim/1599248">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-471-0" href="https://cafe.naver.com/dieselmania/40452318">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-472-0" href="https://cafe.naver.com/dieselmania/39736696">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-473-0" href="https://cafe.naver.com/dieselmania/38629818">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-474-0" href="https://cafe.naver.com/dieselmania/38298433">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-475-0" href="https://cafe.naver.com/dieselmania/38159735">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-476-0" href="https://cafe.naver.com/dieselmania/36910089">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-477-0" href="https://cafe.naver.com/coredenim/298173">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-478-0" href="https://cafe.naver.com/dieselmania/31156537">원문 글 바로가기 →</a>
+<a class="open-link" id="lnk-tip-479-0" href="https://cafe.naver.com/dieselmania/7204918">원문 글 바로가기 →</a>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function() {
+  const TIPS = window.TIPS_DATA || [];
+  const OUTFITS = window.OUTFITS_DATA || [];
+  const UPDATES = window.UPDATES_DATA || [];
+  const GROUPS = window.GROUPS_DATA || [];
+  const LAST_UPDATED = window.LAST_UPDATED || "";
+  const THUMB_BASE = window.THUMB_BASE || "";
+
+  const GROUP_BY_ID = {};
+  GROUPS.forEach(g => { GROUP_BY_ID[g.id] = g; });
+
+  let activeTab = "tips";
+  let activeGroup = "all";
+  let activeSub = "all";
+  let activeOutfitCat = "전체";
+  let searchQuery = "";
+  let pageLimit = 30;
+  let tipSort = "new";
+  try {
+    const s = sessionStorage.getItem("ca_sort");
+    if (s === "new" || s === "old" || s === "orig") tipSort = s;
+  } catch (e) {}
+
+  const SORT_LABEL = { "new": "최신순 ⇅", "old": "오래된순 ⇅", "orig": "원본순 ⇅" };
+
+  let lbImages = [];
+  let lbIndex = 0;
+
+  const updatePill = document.getElementById("updatePill");
+  const searchInput = document.getElementById("searchInput");
+  const clearSearch = document.getElementById("clearSearch");
+  const catBrowser = document.getElementById("catBrowser");
+  const catRow = document.getElementById("catRow");
+  const catReset = document.getElementById("catReset");
+  const subWrap = document.getElementById("subWrap");
+  const crumb = document.getElementById("crumb");
+  const subRow = document.getElementById("subRow");
+  const filterArea = document.getElementById("filterArea");
+  const metaBar = document.getElementById("metaBar");
+  const contentArea = document.getElementById("contentArea");
+
+  const thumbCount = TIPS.filter(t => t.thumb).length;
+  updatePill.textContent = `업데이트 ${LAST_UPDATED} · 사진 ${OUTFITS.reduce((a, b) => a + b.images.length, 0) + thumbCount}장`;
+  updatePill.addEventListener("click", () => switchTab("updates"));
+
+  function isBookmarked(kind, id) {
+    return localStorage.getItem(`bm_${kind}_${id}`) === "1";
+  }
+  function toggleBookmark(kind, id) {
+    const key = `bm_${kind}_${id}`;
+    if (localStorage.getItem(key) === "1") {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, "1");
+    }
+    render();
+  }
+  function bookmarkCount() {
+    return TIPS.filter(t => isBookmarked("tip", t.id)).length +
+      OUTFITS.filter(o => isBookmarked("outfit", o.id)).length;
+  }
+
+  function groupOf(t) {
+    return GROUP_BY_ID[t.g] || { id: "", icon: "", name: "", short: "" };
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    pageLimit = 30;
+    document.querySelectorAll(".main-tab").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+    });
+    render();
+  }
+
+  document.querySelectorAll(".main-tab").forEach(b => {
+    b.addEventListener("click", () => switchTab(b.dataset.tab));
+  });
+
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    clearSearch.style.display = searchQuery ? "block" : "none";
+    pageLimit = 30;
+    render();
+  });
+  clearSearch.addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    clearSearch.style.display = "none";
+    render();
+  });
+
+  catReset.addEventListener("click", () => {
+    activeGroup = "all";
+    activeSub = "all";
+    pageLimit = 30;
+    render();
+  });
+
+  function openLightbox(imgs, idx) {
+    lbImages = imgs;
+    lbIndex = idx || 0;
+    updateLightbox();
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function updateLightbox() {
+    document.getElementById("lbImg").src = lbImages[lbIndex];
+    document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${lbImages.length}`;
+    document.getElementById("lbPrev").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+    document.getElementById("lbNext").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+  }
+  document.getElementById("lbClose").addEventListener("click", () => {
+    document.getElementById("lightbox").classList.remove("open");
+  });
+  document.getElementById("lbPrev").addEventListener("click", () => {
+    lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+    updateLightbox();
+  });
+  document.getElementById("lbNext").addEventListener("click", () => {
+    lbIndex = (lbIndex + 1) % lbImages.length;
+    updateLightbox();
+  });
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function dateKey(item) {
+    return String(item.date || item.year || "").replace(/\./g, "-").replace(/[^0-9-]/g, "");
+  }
+
+  function sortTips(list) {
+    const arr = list.slice();
+    if (tipSort === "new") {
+      arr.sort((a, b) => dateKey(b).localeCompare(dateKey(a)) || b.id - a.id);
+    } else if (tipSort === "old") {
+      arr.sort((a, b) => dateKey(a).localeCompare(dateKey(b)) || a.id - b.id);
+    } else {
+      arr.sort((a, b) => a.id - b.id);
+    }
+    return arr;
+  }
+
+  function renderTipCard(item) {
+    const g = groupOf(item);
+    const bm = isBookmarked("tip", item.id);
+    const cafeCls = item.cafe === "브랜디드" ? "cafe-b" : "cafe-d";
+    const thumbSrc = item.thumb ? (THUMB_BASE ? (THUMB_BASE + item.id + ".jpg") : ("api/thumb/" + item.id)) : "";
+    const thumbHtml = thumbSrc
+      ? `<div class="thumb-wrap" data-lb='${esc(JSON.stringify([thumbSrc]))}'><img src="${esc(thumbSrc)}" loading="lazy" alt=""></div>`
+      : "";
+    const linksHtml = (item.urls || []).map((u, idx) => {
+      return `<span class="link-slot" data-link-id="lnk-tip-${item.id}-${idx}"></span>`;
+    }).join("");
+    const metaText = [item.author, item.date || (item.year ? item.year + "년" : "")].filter(Boolean).join(" · ");
+    const sum = item.sum || item.title;
+    const origHtml = sum !== item.title
+      ? `<details class="orig"><summary>원래 제목</summary><div class="orig-body">${esc(item.title)}</div></details>`
+      : "";
+    return `
+      <article class="card">
+        ${thumbHtml}
+        <div class="card-body">
+          <div class="card-top">
+            <div class="badges">
+              ${item.cafe ? `<span class="badge ${cafeCls}">${esc(item.cafe)}</span>` : ""}
+              ${g.id ? `<span class="badge grp">${esc(g.icon)} ${esc(g.name)}</span>` : ""}
+              <span class="badge">${esc(item.s || item.sub)}</span>
+            </div>
+            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="tip" data-bm-id="${item.id}" type="button" aria-label="북마크">${bm ? "★" : "☆"}</button>
+          </div>
+          <h2 class="card-title">${esc(sum)}</h2>
+          ${origHtml}
+          <div class="card-foot">
+            <span class="author-date">${esc(metaText)}</span>
+            <div class="links">${linksHtml}</div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderOutfitCard(item) {
+    const bm = isBookmarked("outfit", item.id);
+    const hasImg = item.images && item.images.length > 0;
+    const thumbHtml = hasImg
+      ? `<div class="thumb-wrap" data-lb='${esc(JSON.stringify(item.images))}'><img src="${esc(item.images[0])}" loading="lazy" alt="">${item.images.length > 1 ? `<span class="img-count">사진 ${item.images.length}장 · 눌러서 확대</span>` : `<span class="img-count">눌러서 확대</span>`}</div>`
+      : "";
+    const sum = item.sum || item.name;
+    return `
+      <article class="card">
+        ${thumbHtml}
+        <div class="card-body">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge cafe-b">코디 참고</span>
+              <span class="badge">${esc(item.cat)}</span>
+            </div>
+            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="outfit" data-bm-id="${item.id}" type="button" aria-label="북마크">${bm ? "★" : "☆"}</button>
+          </div>
+          <h2 class="card-title">${esc(sum)}</h2>
+          <details class="orig"><summary>원문 제품명·메모 보기</summary><div class="orig-body"><b>${esc(item.name)}</b><br>${esc(item.memo)}</div></details>
+          <div class="card-foot">
+            <span class="author-date">참고 코디 · ${esc(item.date)}</span>
+            <div class="links">
+              <span class="link-slot" data-link-id="lnk-outfit-${item.id}"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function returnLinksToPool() {
+    const pool = document.getElementById("staticLinkPool");
+    if (!pool) return;
+    contentArea.querySelectorAll("a.open-link").forEach(a => pool.appendChild(a));
+  }
+
+  function bindCardEvents() {
+    contentArea.querySelectorAll(".link-slot[data-link-id]").forEach(slot => {
+      const el = document.getElementById(slot.dataset.linkId);
+      if (el) slot.replaceWith(el);
+    });
+    contentArea.querySelectorAll("[data-bm-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        toggleBookmark(btn.dataset.bmKind, btn.dataset.bmId);
+      });
+    });
+    contentArea.querySelectorAll("[data-lb]").forEach(el => {
+      el.addEventListener("click", () => {
+        try {
+          const imgs = JSON.parse(el.dataset.lb);
+          if (imgs.length) openLightbox(imgs, 0);
+        } catch (e) {}
+      });
+    });
+  }
+
+  function updateTabLabels() {
+    const bm = bookmarkCount();
+    document.querySelectorAll(".main-tab").forEach(b => {
+      const tab = b.dataset.tab;
+      if (tab === "tips") b.textContent = `꿀팁 ${TIPS.length}`;
+      else if (tab === "outfits") b.textContent = `착장 ${OUTFITS.length}`;
+      else if (tab === "bookmarks") b.textContent = bm ? `★ 북마크 ${bm}` : "★ 북마크";
+      else if (tab === "updates") b.textContent = "업데이트";
+    });
+  }
+
+  function renderTips() {
+    filterArea.style.display = "block";
+    catBrowser.style.display = searchQuery ? "none" : "block";
+    if (searchQuery) {
+      subWrap.style.display = "none";
+    } else {
+      catReset.classList.toggle("show", activeGroup !== "all" || activeSub !== "all");
+
+      let catHtml = `<button class="chip cat-chip ${activeGroup === "all" ? "active" : ""}" data-group="all" type="button">전체 <span class="cnt">${TIPS.length}</span></button>`;
+      catHtml += GROUPS.map(g =>
+        `<button class="chip cat-chip ${activeGroup === g.id ? "active" : ""}" data-group="${esc(g.id)}" type="button"><span class="hi">${esc(g.icon)}</span>${esc(g.short)} <span class="cnt">${g.n}</span></button>`
+      ).join("");
+      catRow.innerHTML = catHtml;
+      catRow.querySelectorAll(".cat-chip").forEach(b => {
+        b.addEventListener("click", () => {
+          activeGroup = b.dataset.group;
+          activeSub = "all";
+          pageLimit = 30;
+          render();
+        });
+      });
+
+      if (activeGroup !== "all" && GROUP_BY_ID[activeGroup]) {
+        const g = GROUP_BY_ID[activeGroup];
+        subWrap.style.display = "block";
+        crumb.innerHTML = `<span>${esc(g.icon)} ${esc(g.name)}</span><span class="sep">›</span><span class="cur">${activeSub === "all" ? "전체" : esc(activeSub)}</span>`;
+        let subHtml = `<button class="chip sub-chip ${activeSub === "all" ? "active" : ""}" data-sub="all" type="button">전체 <span class="cnt">${g.n}</span></button>`;
+        subHtml += g.subs.map(s =>
+          `<button class="chip sub-chip ${activeSub === s.name ? "active" : ""}" data-sub="${esc(s.name)}" type="button">${esc(s.name)} <span class="cnt">${s.n}</span></button>`
+        ).join("");
+        subRow.innerHTML = subHtml;
+        subRow.querySelectorAll(".sub-chip").forEach(b => {
+          b.addEventListener("click", () => {
+            activeSub = b.dataset.sub;
+            pageLimit = 30;
+            render();
+          });
+        });
+      } else {
+        subWrap.style.display = "none";
+      }
+    }
+
+    let filtered = TIPS.filter(t => {
+      if (searchQuery) {
+        const g = groupOf(t);
+        const hay = `${t.title} ${t.sum || ""} ${t.s || ""} ${t.sub} ${g.name} ${t.author} ${t.cafe} ${t.date}`.toLowerCase();
+        return hay.includes(searchQuery);
+      }
+      if (activeGroup !== "all" && t.g !== activeGroup) return false;
+      if (activeSub !== "all" && t.s !== activeSub) return false;
+      return true;
+    });
+    filtered = sortTips(filtered);
+
+    let meta;
+    const shownCount = Math.min(pageLimit, filtered.length);
+    if (searchQuery) {
+      meta = `🔍 <b>'${esc(searchQuery)}'</b> 검색 ${filtered.length}건 · 전체에서 검색`;
+    } else if (activeSub !== "all") {
+      const g = GROUP_BY_ID[activeGroup];
+      meta = `${esc(g.icon)} ${esc(g.name)} › <b>${esc(activeSub)}</b> · ${filtered.length}건`;
+    } else if (activeGroup !== "all") {
+      const g = GROUP_BY_ID[activeGroup];
+      meta = `${esc(g.icon)} ${esc(g.name)} · <b>${filtered.length}건</b>`;
+    } else {
+      meta = `전체 꿀팁 <b>${filtered.length}건</b>`;
+    }
+    if (filtered.length > shownCount) meta += ` <span>(${shownCount}건 표시)</span>`;
+    metaBar.innerHTML = `<span class="meta-left">${meta}</span>` +
+      (filtered.length ? `<button class="sort-btn" id="sortBtn" type="button">${SORT_LABEL[tipSort]}</button>` : "");
+    const sortBtn = document.getElementById("sortBtn");
+    if (sortBtn) {
+      sortBtn.addEventListener("click", () => {
+        tipSort = tipSort === "new" ? "old" : (tipSort === "old" ? "orig" : "new");
+        try { sessionStorage.setItem("ca_sort", tipSort); } catch (e) {}
+        pageLimit = 30;
+        render();
+      });
+    }
+
+    const shown = filtered.slice(0, pageLimit);
+    if (!shown.length) {
+      returnLinksToPool();
+      contentArea.innerHTML = `<div class="empty">조건에 맞는 글이 없어요.<br><br><button class="sort-btn" id="resetFilter" type="button">분류 초기화</button></div>`;
+      const rf = document.getElementById("resetFilter");
+      if (rf) rf.addEventListener("click", () => { activeGroup = "all"; activeSub = "all"; pageLimit = 30; render(); });
+      return;
+    }
+    returnLinksToPool();
+    contentArea.innerHTML = `<div class="grid">${shown.map(renderTipCard).join("")}</div>` +
+      (filtered.length > shown.length ? `<button class="load-more" id="loadMoreBtn" type="button">더 보기 (${filtered.length - shown.length}건 남음)</button>` : "");
+    const lm = document.getElementById("loadMoreBtn");
+    if (lm) lm.addEventListener("click", () => { pageLimit += 30; render(); });
+    bindCardEvents();
+  }
+
+  function renderOutfits() {
+    filterArea.style.display = "block";
+    catBrowser.style.display = searchQuery ? "none" : "block";
+    subWrap.style.display = "none";
+    catReset.classList.remove("show");
+    const ocats = ["전체", "아우터", "상의", "하의", "신발", "가방·소품"];
+    catRow.innerHTML = ocats.map(c => {
+      const cnt = c === "전체" ? OUTFITS.length : OUTFITS.filter(o => o.cat === c).length;
+      return `<button class="chip cat-chip ${activeOutfitCat === c ? "active" : ""}" data-ocat="${esc(c)}" type="button">${esc(c)} <span class="cnt">${cnt}</span></button>`;
+    }).join("");
+    catRow.querySelectorAll(".cat-chip").forEach(b => {
+      b.addEventListener("click", () => {
+        activeOutfitCat = b.dataset.ocat;
+        render();
+      });
+    });
+
+    const filtered = OUTFITS.filter(o => {
+      if (activeOutfitCat !== "전체" && o.cat !== activeOutfitCat) return false;
+      if (searchQuery) {
+        const hay = `${o.name} ${o.sum || ""} ${o.memo} ${o.cat} ${o.date}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    });
+    metaBar.innerHTML = `<span class="meta-left">내 사이즈 기준 · 코디 참고 <b>${filtered.length}건</b></span>`;
+    const mySizeCard = `
+      <section class="my-size-box">
+        <b>📏 176.4cm · 73.5kg · 270mm</b> 바지 총장 105~108cm · 밑단 25cm 이하 · 상의·아우터 세미크롭·오버핏 L
+      </section>
+    `;
+    returnLinksToPool();
+    contentArea.innerHTML = mySizeCard + (filtered.length
+      ? `<div class="grid">${filtered.map(renderOutfitCard).join("")}</div>`
+      : `<div class="empty">검색 결과가 없어요.</div>`);
+    bindCardEvents();
+  }
+
+  function renderBookmarks() {
+    filterArea.style.display = "none";
+    const bmTips = TIPS.filter(t => isBookmarked("tip", t.id));
+    const bmOutfits = OUTFITS.filter(o => isBookmarked("outfit", o.id));
+    const total = bmTips.length + bmOutfits.length;
+    metaBar.innerHTML = `<span class="meta-left">북마크 <b>${total}건</b> (착장 ${bmOutfits.length} · 꿀팁 ${bmTips.length})</span>`;
+    if (!total) {
+      returnLinksToPool();
+      contentArea.innerHTML = `<div class="empty">☆ 버튼을 눌러 자주 볼 글이나 착장을 저장해 보세요.</div>`;
+      return;
+    }
+    returnLinksToPool();
+    contentArea.innerHTML = `<div class="grid">${bmOutfits.map(renderOutfitCard).join("")}${bmTips.map(renderTipCard).join("")}</div>`;
+    bindCardEvents();
+  }
+
+  function renderUpdates() {
+    filterArea.style.display = "none";
+    metaBar.innerHTML = `<span class="meta-left">최근 업데이트: ${esc(LAST_UPDATED)}</span>`;
+    returnLinksToPool();
+    contentArea.innerHTML = `<div class="timeline">${UPDATES.map(u => `
+      <div class="tl-item">
+        <div class="tl-top">
+          <span class="tl-date">${esc(u.at)}</span>
+          <span class="tl-ver">${esc(u.version)}</span>
+        </div>
+        <div class="tl-title">${esc(u.title)}</div>
+        <div class="tl-detail">${esc(u.detail)}</div>
+      </div>
+    `).join("")}</div>`;
+  }
+
+  function render() {
+    updateTabLabels();
+    if (activeTab === "tips") renderTips();
+    else if (activeTab === "outfits") renderOutfits();
+    else if (activeTab === "bookmarks") renderBookmarks();
+    else renderUpdates();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
