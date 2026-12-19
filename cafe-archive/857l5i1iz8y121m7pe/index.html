@@ -203,19 +203,6 @@
     color: var(--muted);
     letter-spacing: 0.02em;
   }
-  .cat-reset {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: 999px;
-    padding: 4px 10px;
-    min-height: 30px;
-    cursor: pointer;
-    display: none;
-  }
-  .cat-reset.show { display: inline-flex; align-items: center; }
   .cat-grid {
     display: flex;
     flex-wrap: wrap;
@@ -230,15 +217,16 @@
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 6px 10px;
-    min-height: 40px;
+    padding: 8px 12px;
+    min-height: 44px;
     border-radius: 999px;
     cursor: pointer;
     line-height: 1.2;
+    transition: transform 0.06s ease;
   }
-  .chip:active { transform: scale(0.97); }
+  .chip:active { transform: scale(0.97); opacity: 0.82; }
   .chip .hi { font-size: 13px; line-height: 1; }
   .chip .cnt {
     font-size: 11px;
@@ -246,27 +234,46 @@
     opacity: 0.6;
     margin-left: 1px;
   }
-  .chip:active { opacity: 0.75; }
   .cat-chip.active {
     background: var(--accent);
     color: #ffffff;
     border-color: var(--accent);
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    opacity: 1;
   }
-  .cat-chip.active .cnt { opacity: 0.9; }
+  .cat-chip.active .cnt { opacity: 0.92; }
+  .cat-chip.active::before,
+  .sub-chip.active::before {
+    content: "✓";
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+  }
   .sub-wrap {
-    margin-top: 9px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--border);
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
   }
   .crumb {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 5px;
     font-size: 12.5px;
     font-weight: 700;
     color: var(--accent);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .crumb-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #ffffff;
   }
   .crumb .sep { color: var(--muted); font-weight: 500; }
   .crumb .cur { color: var(--warm); }
@@ -275,12 +282,16 @@
     flex-wrap: wrap;
     gap: 6px;
   }
+  .sub-chip { background: var(--surface); }
   .sub-chip.active {
     background: var(--warm);
     border-color: var(--warm);
     color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--warm);
+    opacity: 1;
   }
-  .sub-chip.active .cnt { opacity: 0.9; }
+  .sub-chip.active .cnt { opacity: 0.92; }
 
   .meta-bar {
     display: flex;
@@ -290,7 +301,7 @@
     font-size: 12.5px;
     color: var(--muted);
     margin: 4px 2px 10px;
-    min-height: 32px;
+    min-height: 36px;
   }
   .meta-left {
     min-width: 0;
@@ -299,6 +310,25 @@
     white-space: nowrap;
   }
   .meta-left b { color: var(--text); }
+  .meta-left .shown { font-size: 11.5px; }
+  .meta-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .reset-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 5px 11px;
+    min-height: 36px;
+    cursor: pointer;
+  }
   .sort-btn {
     flex: 0 0 auto;
     border: 1px solid var(--border);
@@ -308,7 +338,7 @@
     font-weight: 600;
     border-radius: 999px;
     padding: 5px 10px;
-    min-height: 32px;
+    min-height: 36px;
     cursor: pointer;
   }
   .grid {
@@ -594,12 +624,13 @@
   }
   @media (prefers-color-scheme: dark) {
     .cat-chip.active, .sub-chip.active { color: #121214; }
+    .crumb-tag { color: #121214; }
     .chip:active { opacity: 0.8; }
   }
 </style>
 </head>
 <body>
-<!-- 꿀팁·착장 모음집 v1.8 -->
+<!-- 꿀팁·착장 모음집 v1.9 -->
 <div class="wrap">
   <header>
     <div class="title-row">
@@ -622,8 +653,7 @@
   <div id="filterArea">
     <div class="cat-browser" id="catBrowser">
       <div class="cat-head">
-        <span class="cat-head-title">분류 — 누르면 소분류가 펼쳐져요</span>
-        <button class="cat-reset" id="catReset" type="button">↺ 전체 보기</button>
+        <span class="cat-head-title" id="catHeadTitle">분류 — 대분류를 누르면 소분류가 펼쳐져요</span>
       </div>
       <div class="cat-grid" id="catRow"></div>
       <div class="sub-wrap" id="subWrap" style="display:none">
@@ -1188,6 +1218,16 @@
   const GROUP_BY_ID = {};
   GROUPS.forEach(g => { GROUP_BY_ID[g.id] = g; });
 
+  // 착장 44건 종류 필터 — 데이터의 cat 값은 그대로 두고 화면 라벨만 알기 쉽게.
+  const OUTFIT_FILTERS = [
+    { key: "전체", label: "전체" },
+    { key: "아우터", label: "아우터" },
+    { key: "상의", label: "상의" },
+    { key: "하의", label: "바지" },
+    { key: "신발", label: "신발" },
+    { key: "가방·소품", label: "가방·잡화" }
+  ];
+
   let activeTab = "tips";
   let activeGroup = "all";
   let activeSub = "all";
@@ -1208,9 +1248,9 @@
   const updatePill = document.getElementById("updatePill");
   const searchInput = document.getElementById("searchInput");
   const clearSearch = document.getElementById("clearSearch");
+  const catHeadTitle = document.getElementById("catHeadTitle");
   const catBrowser = document.getElementById("catBrowser");
   const catRow = document.getElementById("catRow");
-  const catReset = document.getElementById("catReset");
   const subWrap = document.getElementById("subWrap");
   const crumb = document.getElementById("crumb");
   const subRow = document.getElementById("subRow");
@@ -1269,12 +1309,22 @@
     render();
   });
 
-  catReset.addEventListener("click", () => {
+  // 모든 필터(분류·착장 종류·검색)를 한 번에 초기화.
+  function resetFilters() {
     activeGroup = "all";
     activeSub = "all";
+    activeOutfitCat = "전체";
+    searchQuery = "";
+    searchInput.value = "";
+    clearSearch.style.display = "none";
     pageLimit = 30;
     render();
-  });
+  }
+
+  function bindResetBtn() {
+    const b = document.getElementById("resetFilterBtn");
+    if (b) b.addEventListener("click", resetFilters);
+  }
 
   function openLightbox(imgs, idx) {
     lbImages = imgs;
@@ -1375,7 +1425,7 @@
           <div class="card-top">
             <div class="badges">
               <span class="badge cafe-b">코디 참고</span>
-              <span class="badge">${esc(item.cat)}</span>
+              <span class="badge">${esc(item.cat === "하의" ? "바지" : item.cat)}</span>
             </div>
             <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="outfit" data-bm-id="${item.id}" type="button" aria-label="북마크">${bm ? "★" : "☆"}</button>
           </div>
@@ -1432,15 +1482,15 @@
   function renderTips() {
     filterArea.style.display = "block";
     catBrowser.style.display = searchQuery ? "none" : "block";
+    catHeadTitle.textContent = "분류 — 대분류를 누르면 소분류가 펼쳐져요";
     if (searchQuery) {
       subWrap.style.display = "none";
     } else {
-      catReset.classList.toggle("show", activeGroup !== "all" || activeSub !== "all");
-
-      let catHtml = `<button class="chip cat-chip ${activeGroup === "all" ? "active" : ""}" data-group="all" type="button">전체 <span class="cnt">${TIPS.length}</span></button>`;
-      catHtml += GROUPS.map(g =>
-        `<button class="chip cat-chip ${activeGroup === g.id ? "active" : ""}" data-group="${esc(g.id)}" type="button"><span class="hi">${esc(g.icon)}</span>${esc(g.short)} <span class="cnt">${g.n}</span></button>`
-      ).join("");
+      let catHtml = `<button class="chip cat-chip ${activeGroup === "all" ? "active" : ""}" data-group="all" type="button" aria-pressed="${activeGroup === "all"}">전체 <span class="cnt">${TIPS.length}</span></button>`;
+      catHtml += GROUPS.map(g => {
+        const on = activeGroup === g.id;
+        return `<button class="chip cat-chip ${on ? "active" : ""}" data-group="${esc(g.id)}" type="button" aria-pressed="${on}"><span class="hi">${esc(g.icon)}</span>${esc(g.short)} <span class="cnt">${g.n}</span></button>`;
+      }).join("");
       catRow.innerHTML = catHtml;
       catRow.querySelectorAll(".cat-chip").forEach(b => {
         b.addEventListener("click", () => {
@@ -1454,11 +1504,12 @@
       if (activeGroup !== "all" && GROUP_BY_ID[activeGroup]) {
         const g = GROUP_BY_ID[activeGroup];
         subWrap.style.display = "block";
-        crumb.innerHTML = `<span>${esc(g.icon)} ${esc(g.name)}</span><span class="sep">›</span><span class="cur">${activeSub === "all" ? "전체" : esc(activeSub)}</span>`;
-        let subHtml = `<button class="chip sub-chip ${activeSub === "all" ? "active" : ""}" data-sub="all" type="button">전체 <span class="cnt">${g.n}</span></button>`;
-        subHtml += g.subs.map(s =>
-          `<button class="chip sub-chip ${activeSub === s.name ? "active" : ""}" data-sub="${esc(s.name)}" type="button">${esc(s.name)} <span class="cnt">${s.n}</span></button>`
-        ).join("");
+        crumb.innerHTML = `<span class="crumb-tag">선택</span><span class="crumb-grp">${esc(g.icon)} ${esc(g.name)}</span><span class="sep">›</span><span class="cur">${activeSub === "all" ? "전체" : esc(activeSub)}</span>`;
+        let subHtml = `<button class="chip sub-chip ${activeSub === "all" ? "active" : ""}" data-sub="all" type="button" aria-pressed="${activeSub === "all"}">전체 <span class="cnt">${g.n}</span></button>`;
+        subHtml += g.subs.map(s => {
+          const on = activeSub === s.name;
+          return `<button class="chip sub-chip ${on ? "active" : ""}" data-sub="${esc(s.name)}" type="button" aria-pressed="${on}">${esc(s.name)} <span class="cnt">${s.n}</span></button>`;
+        }).join("");
         subRow.innerHTML = subHtml;
         subRow.querySelectorAll(".sub-chip").forEach(b => {
           b.addEventListener("click", () => {
@@ -1487,19 +1538,23 @@
     let meta;
     const shownCount = Math.min(pageLimit, filtered.length);
     if (searchQuery) {
-      meta = `🔍 <b>'${esc(searchQuery)}'</b> 검색 ${filtered.length}건 · 전체에서 검색`;
+      meta = `🔍 <b>'${esc(searchQuery)}'</b> 검색 · 총 <b>${filtered.length}건</b>`;
     } else if (activeSub !== "all") {
       const g = GROUP_BY_ID[activeGroup];
-      meta = `${esc(g.icon)} ${esc(g.name)} › <b>${esc(activeSub)}</b> · ${filtered.length}건`;
+      meta = `${esc(g.icon)} ${esc(g.name)} › <b>${esc(activeSub)}</b> · 총 <b>${filtered.length}건</b>`;
     } else if (activeGroup !== "all") {
       const g = GROUP_BY_ID[activeGroup];
-      meta = `${esc(g.icon)} ${esc(g.name)} · <b>${filtered.length}건</b>`;
+      meta = `${esc(g.icon)} ${esc(g.name)} · 총 <b>${filtered.length}건</b>`;
     } else {
-      meta = `전체 꿀팁 <b>${filtered.length}건</b>`;
+      meta = `전체 꿀팁 · 총 <b>${filtered.length}건</b>`;
     }
-    if (filtered.length > shownCount) meta += ` <span>(${shownCount}건 표시)</span>`;
-    metaBar.innerHTML = `<span class="meta-left">${meta}</span>` +
-      (filtered.length ? `<button class="sort-btn" id="sortBtn" type="button">${SORT_LABEL[tipSort]}</button>` : "");
+    if (filtered.length > shownCount) meta += ` <span class="shown">(${shownCount}건 표시)</span>`;
+    const hasFilter = !!searchQuery || activeGroup !== "all" || activeSub !== "all";
+    metaBar.innerHTML = `<span class="meta-left">${meta}</span><span class="meta-right">` +
+      (hasFilter ? `<button class="reset-btn" id="resetFilterBtn" type="button">↺ 초기화</button>` : "") +
+      (filtered.length ? `<button class="sort-btn" id="sortBtn" type="button">${SORT_LABEL[tipSort]}</button>` : "") +
+      `</span>`;
+    bindResetBtn();
     const sortBtn = document.getElementById("sortBtn");
     if (sortBtn) {
       sortBtn.addEventListener("click", () => {
@@ -1513,9 +1568,9 @@
     const shown = filtered.slice(0, pageLimit);
     if (!shown.length) {
       returnLinksToPool();
-      contentArea.innerHTML = `<div class="empty">조건에 맞는 글이 없어요.<br><br><button class="sort-btn" id="resetFilter" type="button">분류 초기화</button></div>`;
+      contentArea.innerHTML = `<div class="empty">조건에 맞는 글이 없어요.<br><br><button class="sort-btn" id="resetFilter" type="button">↺ 필터 초기화</button></div>`;
       const rf = document.getElementById("resetFilter");
-      if (rf) rf.addEventListener("click", () => { activeGroup = "all"; activeSub = "all"; pageLimit = 30; render(); });
+      if (rf) rf.addEventListener("click", resetFilters);
       return;
     }
     returnLinksToPool();
@@ -1530,11 +1585,11 @@
     filterArea.style.display = "block";
     catBrowser.style.display = searchQuery ? "none" : "block";
     subWrap.style.display = "none";
-    catReset.classList.remove("show");
-    const ocats = ["전체", "아우터", "상의", "하의", "신발", "가방·소품"];
-    catRow.innerHTML = ocats.map(c => {
-      const cnt = c === "전체" ? OUTFITS.length : OUTFITS.filter(o => o.cat === c).length;
-      return `<button class="chip cat-chip ${activeOutfitCat === c ? "active" : ""}" data-ocat="${esc(c)}" type="button">${esc(c)} <span class="cnt">${cnt}</span></button>`;
+    catHeadTitle.textContent = "착장 종류 — 눌러서 빠르게 찾아보세요";
+    catRow.innerHTML = OUTFIT_FILTERS.map(f => {
+      const cnt = f.key === "전체" ? OUTFITS.length : OUTFITS.filter(o => o.cat === f.key).length;
+      const on = activeOutfitCat === f.key;
+      return `<button class="chip cat-chip outfit-chip ${on ? "active" : ""}" data-ocat="${esc(f.key)}" type="button" aria-pressed="${on}">${esc(f.label)} <span class="cnt">${cnt}</span></button>`;
     }).join("");
     catRow.querySelectorAll(".cat-chip").forEach(b => {
       b.addEventListener("click", () => {
@@ -1551,7 +1606,20 @@
       }
       return true;
     });
-    metaBar.innerHTML = `<span class="meta-left">내 사이즈 기준 · 코디 참고 <b>${filtered.length}건</b></span>`;
+    let meta;
+    if (searchQuery) {
+      meta = `🔍 <b>'${esc(searchQuery)}'</b> 검색 · 총 <b>${filtered.length}건</b>`;
+    } else if (activeOutfitCat !== "전체") {
+      const fl = OUTFIT_FILTERS.filter(f => f.key === activeOutfitCat)[0];
+      meta = `착장 › <b>${esc(fl ? fl.label : activeOutfitCat)}</b> · 총 <b>${filtered.length}건</b>`;
+    } else {
+      meta = `내 사이즈 기준 · 코디 참고 · 총 <b>${filtered.length}건</b>`;
+    }
+    const hasFilter = activeOutfitCat !== "전체" || !!searchQuery;
+    metaBar.innerHTML = `<span class="meta-left">${meta}</span><span class="meta-right">` +
+      (hasFilter ? `<button class="reset-btn" id="resetFilterBtn" type="button">↺ 초기화</button>` : "") +
+      `</span>`;
+    bindResetBtn();
     const mySizeCard = `
       <section class="my-size-box">
         <b>📏 176.4cm · 73.5kg · 270mm</b> 바지 총장 105~108cm · 밑단 25cm 이하 · 상의·아우터 세미크롭·오버핏 L
@@ -1560,7 +1628,9 @@
     returnLinksToPool();
     contentArea.innerHTML = mySizeCard + (filtered.length
       ? `<div class="grid">${filtered.map(renderOutfitCard).join("")}</div>`
-      : `<div class="empty">검색 결과가 없어요.</div>`);
+      : `<div class="empty">조건에 맞는 착장이 없어요.<br><br><button class="sort-btn" id="resetFilter" type="button">↺ 필터 초기화</button></div>`);
+    const rf = document.getElementById("resetFilter");
+    if (rf) rf.addEventListener("click", resetFilters);
     bindCardEvents();
   }
 
@@ -1569,7 +1639,7 @@
     const bmTips = TIPS.filter(t => isBookmarked("tip", t.id));
     const bmOutfits = OUTFITS.filter(o => isBookmarked("outfit", o.id));
     const total = bmTips.length + bmOutfits.length;
-    metaBar.innerHTML = `<span class="meta-left">북마크 <b>${total}건</b> (착장 ${bmOutfits.length} · 꿀팁 ${bmTips.length})</span>`;
+    metaBar.innerHTML = `<span class="meta-left">북마크 · 총 <b>${total}건</b> (착장 ${bmOutfits.length} · 꿀팁 ${bmTips.length})</span>`;
     if (!total) {
       returnLinksToPool();
       contentArea.innerHTML = `<div class="empty">☆ 버튼을 눌러 자주 볼 글이나 착장을 저장해 보세요.</div>`;
