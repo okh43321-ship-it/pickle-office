@@ -11,13 +11,13 @@
     --surface: #ffffff;
     --surface-2: #f1efe9;
     --text: #18181b;
-    --muted: #6b7280;
+    --muted: #57606e;
     --border: #e5e2da;
     --accent: #1e3a5f;
     --accent-soft: #e8eef5;
-    --warm: #b34e22;
+    --warm: #9a3e16;
     --warm-soft: #fbefe9;
-    --star: #ca8a04;
+    --star: #a16207;
     --shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
   }
   @media (prefers-color-scheme: dark) {
@@ -26,11 +26,11 @@
       --surface: #1c1c20;
       --surface-2: #26262b;
       --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --border: #2e2e35;
+      --muted: #b0b0bb;
+      --border: #33333b;
       --accent: #7aa7e0;
       --accent-soft: #1e2a3b;
-      --warm: #f08a5d;
+      --warm: #f39a70;
       --warm-soft: #31211b;
       --star: #facc15;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
@@ -52,43 +52,49 @@
   .wrap {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 14px 14px 0;
+    padding: 12px 14px 0;
     min-width: 0;
   }
   header {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .title-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
+    min-width: 0;
   }
   h1 {
     margin: 0;
     font-family: 'Hahmlet', 'Pretendard', serif;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    line-height: 1.25;
   }
   .update-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11.5px;
     color: var(--accent);
     background: var(--accent-soft);
     border: none;
     border-radius: 999px;
-    padding: 6px 11px;
-    min-height: 32px;
+    padding: 0 11px;
+    min-height: 44px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1.2;
   }
+  .update-pill:active { opacity: 0.78; }
   .search-box {
     position: relative;
     display: flex;
@@ -97,14 +103,15 @@
   .search-box input {
     width: 100%;
     min-height: 44px;
-    padding: 10px 40px 10px 38px;
+    padding: 10px 44px 10px 38px;
     border-radius: 12px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: 15px;
+    font-size: 16px;
     outline: none;
   }
+  .search-box input::placeholder { color: var(--muted); opacity: 1; }
   .search-box input:focus { border-color: var(--accent); }
   .search-ico {
     position: absolute;
@@ -115,7 +122,7 @@
   }
   .clear-btn {
     position: absolute;
-    right: 6px;
+    right: 2px;
     background: none;
     border: none;
     color: var(--muted);
@@ -123,8 +130,8 @@
     cursor: pointer;
     display: none;
     padding: 8px;
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
   }
   .web-bar {
     display: flex;
@@ -133,7 +140,7 @@
     gap: 6px;
     min-height: 44px;
     padding: 9px 14px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     border-radius: 12px;
     background: var(--accent);
     color: #ffffff;
@@ -147,7 +154,7 @@
   .web-bar .wb-sub {
     font-size: 11.5px;
     font-weight: 600;
-    opacity: 0.82;
+    opacity: 0.9;
   }
   @media (prefers-color-scheme: dark) {
     .web-bar { color: #121214; }
@@ -159,7 +166,7 @@
     background: var(--surface-2);
     padding: 4px;
     border-radius: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .main-tab {
     border: none;
@@ -178,45 +185,204 @@
   .main-tab.active {
     background: var(--surface);
     color: var(--text);
+    font-weight: 700;
     box-shadow: var(--shadow);
   }
 
-  /* ── 분류 탐색: 2단(대분류 → 소분류), 전부 펼쳐 보이게 ── */
+  /* ── 분류 탐색: 3열 아이콘 타일 그리드 → 선택하면 한 줄 바 + 가로 소분류 칩 ── */
   .cat-browser {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 8px 10px 8px;
+    padding: 8px 10px 10px;
     margin-bottom: 8px;
+    min-width: 0;
   }
+  #catChooser { min-width: 0; }
   .cat-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
-    min-height: 26px;
+    min-height: 44px;
+    min-width: 0;
   }
   .cat-head-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+  .all-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .all-btn:active { transform: scale(0.97); opacity: 0.85; }
+  .all-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+  .cat-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 6px 4px 7px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.06s ease, opacity 0.08s ease;
+  }
+  .cat-tile:active { transform: scale(0.97); opacity: 0.84; }
+  .tile-icon {
+    font-size: 20px;
+    line-height: 1.1;
+    display: block;
+  }
+  .tile-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.1;
+  }
+  .cat-tile.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  }
+  .cat-tile.active .tile-count { color: #ffffff; opacity: 0.92; }
+  .cat-tile.active::after {
+    content: "✓";
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  @media (min-width: 680px) {
+    .tile-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 340px) {
+    .tile-label { font-size: 11px; }
+    .cat-tile { min-height: 60px; }
+  }
+
+  .cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .change-cat-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .change-cat-btn:active { transform: scale(0.97); opacity: 0.84; }
+  .cat-bar-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cat-bar-current b { font-weight: 800; }
+  .cbc-icon { font-size: 15px; line-height: 1; }
+  .cbc-count {
     font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
-    letter-spacing: 0.02em;
+    flex: 0 0 auto;
   }
-  .cat-grid {
+  .sub-wrap { margin-top: 8px; min-width: 0; }
+  .sub-scroll {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 4px 6px;
+    margin: 0 -4px;
     min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sub-scroll::-webkit-scrollbar { display: none; }
+  @media (min-width: 680px) {
+    .sub-scroll { flex-wrap: wrap; overflow-x: visible; }
   }
   .chip {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
     flex: 0 0 auto;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 12px;
@@ -224,16 +390,27 @@
     border-radius: 999px;
     cursor: pointer;
     line-height: 1.2;
+    white-space: nowrap;
     transition: transform 0.06s ease;
   }
   .chip:active { transform: scale(0.97); opacity: 0.82; }
   .chip .hi { font-size: 13px; line-height: 1; }
   .chip .cnt {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    opacity: 0.6;
+    color: var(--muted);
     margin-left: 1px;
   }
+  .sub-chip { background: var(--surface); }
+  .sub-chip.active {
+    background: var(--warm);
+    border-color: var(--warm);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--warm);
+    opacity: 1;
+  }
+  .sub-chip.active .cnt { color: #ffffff; opacity: 0.92; }
   .cat-chip.active {
     background: var(--accent);
     color: #ffffff;
@@ -242,7 +419,7 @@
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
     opacity: 1;
   }
-  .cat-chip.active .cnt { opacity: 0.92; }
+  .cat-chip.active .cnt { color: #ffffff; opacity: 0.92; }
   .cat-chip.active::before,
   .sub-chip.active::before {
     content: "✓";
@@ -250,64 +427,36 @@
     font-weight: 900;
     line-height: 1;
   }
-  .sub-wrap {
-    margin-top: 10px;
-    padding: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+
+  /* 착장 종류 필터: 3열 칩 그리드 (6개 = 2줄) */
+  .outfit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 680px) {
+    .outfit-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  .outfit-grid .outfit-chip {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 6px;
     border-radius: 12px;
   }
-  .crumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-  .crumb-tag {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--accent);
-    color: #ffffff;
-  }
-  .crumb .sep { color: var(--muted); font-weight: 500; }
-  .crumb .cur { color: var(--warm); }
-  .sub-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .sub-chip { background: var(--surface); }
-  .sub-chip.active {
-    background: var(--warm);
-    border-color: var(--warm);
-    color: #ffffff;
-    font-weight: 800;
-    box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--warm);
-    opacity: 1;
-  }
-  .sub-chip.active .cnt { opacity: 0.92; }
 
   .meta-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px 8px;
     font-size: 12.5px;
     color: var(--muted);
     margin: 4px 2px 10px;
-    min-height: 36px;
+    min-height: 44px;
   }
   .meta-left {
+    flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.35;
   }
   .meta-left b { color: var(--text); }
   .meta-left .shown { font-size: 11.5px; }
@@ -316,31 +465,37 @@
     align-items: center;
     gap: 6px;
     flex: 0 0 auto;
+    margin-left: auto;
   }
   .reset-btn {
     flex: 0 0 auto;
     border: 1px solid var(--accent);
     background: var(--accent-soft);
     color: var(--accent);
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight: 700;
     border-radius: 999px;
-    padding: 5px 11px;
-    min-height: 36px;
+    padding: 0 12px;
+    min-height: 44px;
     cursor: pointer;
+    white-space: nowrap;
   }
   .sort-btn {
     flex: 0 0 auto;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight: 600;
     border-radius: 999px;
-    padding: 5px 10px;
-    min-height: 36px;
+    padding: 0 12px;
+    min-height: 44px;
     cursor: pointer;
+    white-space: nowrap;
   }
+  .reset-btn:active, .sort-btn:active { transform: scale(0.97); opacity: 0.84; }
   .grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -380,9 +535,9 @@
     position: absolute;
     right: 8px;
     bottom: 8px;
-    background: rgba(0, 0, 0, 0.68);
+    background: rgba(0, 0, 0, 0.72);
     color: #fff;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     padding: 3px 8px;
     border-radius: 999px;
@@ -408,8 +563,8 @@
     min-width: 0;
   }
   .badge {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
     padding: 2px 7px;
     border-radius: 6px;
     background: var(--surface-2);
@@ -422,15 +577,15 @@
   .star-btn {
     border: none;
     background: none;
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1;
     cursor: pointer;
     color: var(--muted);
-    padding: 6px;
-    min-width: 40px;
-    min-height: 40px;
+    padding: 0;
+    min-width: 44px;
+    min-height: 44px;
     flex-shrink: 0;
-    margin: -6px -6px -6px 0;
+    margin: -10px -8px -10px 0;
   }
   .star-btn.on { color: var(--star); }
   .card-title {
@@ -451,7 +606,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 28px;
+    min-height: 44px;
+    padding: 8px 0;
     user-select: none;
   }
   details.orig summary::-webkit-details-marker { display: none; }
@@ -481,7 +637,7 @@
     flex-wrap: wrap;
   }
   .author-date {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
   }
   .links {
@@ -498,10 +654,11 @@
     font-weight: 700;
     color: var(--accent);
     background: var(--accent-soft);
-    padding: 7px 12px;
-    min-height: 36px;
+    padding: 0 13px;
+    min-height: 44px;
     border-radius: 8px;
   }
+  .open-link:active { opacity: 0.8; }
   .load-more {
     display: block;
     width: 100%;
@@ -513,6 +670,7 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -556,6 +714,7 @@
   .tl-detail {
     font-size: 13px;
     color: var(--muted);
+    word-break: keep-all;
   }
   .empty {
     text-align: center;
@@ -591,12 +750,13 @@
     font-size: 13px;
   }
   .lb-btn {
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.18);
     color: #fff;
     border: none;
     border-radius: 8px;
     padding: 8px 14px;
-    min-height: 40px;
+    min-height: 44px;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -605,6 +765,7 @@
     position: absolute;
     top: 16px;
     right: 16px;
+    min-height: 44px;
   }
   .my-size-box {
     background: var(--surface);
@@ -623,27 +784,31 @@
     margin-right: 4px;
   }
   @media (prefers-color-scheme: dark) {
-    .cat-chip.active, .sub-chip.active { color: #121214; }
-    .crumb-tag { color: #121214; }
+    .cat-tile.active, .cat-tile.active .tile-count { color: #121214; }
+    .all-btn.active { color: #121214; }
+    .change-cat-btn { color: #121214; }
+    .cat-chip.active, .cat-chip.active .cnt,
+    .sub-chip.active, .sub-chip.active .cnt { color: #121214; }
     .chip:active { opacity: 0.8; }
+    .star-btn { color: var(--muted); }
   }
 </style>
 </head>
 <body>
-<!-- 꿀팁·착장 모음집 v1.9 -->
+<!-- 꿀팁·착장 모음집 v2.0 -->
 <div class="wrap">
   <header>
     <div class="title-row">
       <h1>꿀팁 · 착장 모음집</h1>
-      <button class="update-pill" id="updatePill" type="button"></button>
+      <button class="update-pill" id="updatePill" type="button" aria-label="업데이트 기록 보기"></button>
     </div>
     <div class="search-box">
-      <span class="search-ico">🔍</span>
-      <input id="searchInput" type="search" placeholder="검색: 제목·요약·분류·브랜드·작성자">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="검색: 제목·요약·분류·브랜드·작성자" aria-label="꿀팁 검색">
       <button class="clear-btn" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
     </div>
   </header>
-  <nav class="main-tabs">
+  <nav class="main-tabs" aria-label="주요 메뉴">
     <button class="main-tab active" data-tab="tips" type="button">꿀팁 479</button>
     <button class="main-tab" data-tab="outfits" type="button">착장 44</button>
     <button class="main-tab" data-tab="bookmarks" type="button">★ 북마크</button>
@@ -652,13 +817,19 @@
 
   <div id="filterArea">
     <div class="cat-browser" id="catBrowser">
-      <div class="cat-head">
-        <span class="cat-head-title" id="catHeadTitle">분류 — 대분류를 누르면 소분류가 펼쳐져요</span>
+      <div id="catChooser">
+        <div class="cat-head">
+          <span class="cat-head-title" id="catHeadTitle">상황별 분류 · 눌러서 찾기</span>
+          <button class="all-btn" id="allBtn" type="button">전체 479</button>
+        </div>
+        <div class="tile-grid" id="catRow" role="group" aria-label="대분류 선택"></div>
       </div>
-      <div class="cat-grid" id="catRow"></div>
+      <div class="cat-bar" id="catBar" style="display:none">
+        <button class="change-cat-btn" id="changeCatBtn" type="button">☰ 분류 바꾸기</button>
+        <span class="cat-bar-current" id="catBarCurrent"></span>
+      </div>
       <div class="sub-wrap" id="subWrap" style="display:none">
-        <div class="crumb" id="crumb"></div>
-        <div class="sub-grid" id="subRow"></div>
+        <div class="sub-scroll" id="subRow" role="group" aria-label="소분류 선택"></div>
       </div>
     </div>
   </div>
@@ -667,7 +838,7 @@
   <div id="contentArea"></div>
 </div>
 
-<div class="lb" id="lightbox">
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="lb-btn lb-close" id="lbClose" type="button">닫기 ✕</button>
   <img id="lbImg" src="" alt="">
   <div class="lb-bar">
@@ -1231,6 +1402,7 @@
   let activeTab = "tips";
   let activeGroup = "all";
   let activeSub = "all";
+  let chooserOpen = false;      // 분류 선택 중(분류 바꾸기 눌렀을 때)
   let activeOutfitCat = "전체";
   let searchQuery = "";
   let pageLimit = 30;
@@ -1250,16 +1422,23 @@
   const clearSearch = document.getElementById("clearSearch");
   const catHeadTitle = document.getElementById("catHeadTitle");
   const catBrowser = document.getElementById("catBrowser");
+  const catChooser = document.getElementById("catChooser");
   const catRow = document.getElementById("catRow");
+  const catBar = document.getElementById("catBar");
+  const catBarCurrent = document.getElementById("catBarCurrent");
+  const changeCatBtn = document.getElementById("changeCatBtn");
+  const allBtn = document.getElementById("allBtn");
   const subWrap = document.getElementById("subWrap");
-  const crumb = document.getElementById("crumb");
   const subRow = document.getElementById("subRow");
   const filterArea = document.getElementById("filterArea");
   const metaBar = document.getElementById("metaBar");
   const contentArea = document.getElementById("contentArea");
 
   const thumbCount = TIPS.filter(t => t.thumb).length;
-  updatePill.textContent = `업데이트 ${LAST_UPDATED} · 사진 ${OUTFITS.reduce((a, b) => a + b.images.length, 0) + thumbCount}장`;
+  const photoCount = OUTFITS.reduce((a, b) => a + b.images.length, 0) + thumbCount;
+  const shortUpdated = String(LAST_UPDATED).replace(/^\d{4}-/, "");
+  updatePill.textContent = `${shortUpdated} · 사진 ${photoCount}장`;
+  updatePill.setAttribute("title", `마지막 업데이트 ${LAST_UPDATED}`);
   updatePill.addEventListener("click", () => switchTab("updates"));
 
   function isBookmarked(kind, id) {
@@ -1286,6 +1465,7 @@
   function switchTab(tab) {
     activeTab = tab;
     pageLimit = 30;
+    chooserOpen = false;
     document.querySelectorAll(".main-tab").forEach(b => {
       b.classList.toggle("active", b.dataset.tab === tab);
     });
@@ -1313,6 +1493,7 @@
   function resetFilters() {
     activeGroup = "all";
     activeSub = "all";
+    chooserOpen = false;
     activeOutfitCat = "전체";
     searchQuery = "";
     searchInput.value = "";
@@ -1325,6 +1506,19 @@
     const b = document.getElementById("resetFilterBtn");
     if (b) b.addEventListener("click", resetFilters);
   }
+
+  // 분류 타일: 대분류로 돌아가기 / 분류 바꾸기
+  allBtn.addEventListener("click", () => {
+    activeGroup = "all";
+    activeSub = "all";
+    chooserOpen = false;
+    pageLimit = 30;
+    render();
+  });
+  changeCatBtn.addEventListener("click", () => {
+    chooserOpen = true;
+    render();
+  });
 
   function openLightbox(imgs, idx) {
     lbImages = imgs;
@@ -1398,7 +1592,7 @@
               ${g.id ? `<span class="badge grp">${esc(g.icon)} ${esc(g.name)}</span>` : ""}
               <span class="badge">${esc(item.s || item.sub)}</span>
             </div>
-            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="tip" data-bm-id="${item.id}" type="button" aria-label="북마크">${bm ? "★" : "☆"}</button>
+            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="tip" data-bm-id="${item.id}" type="button" aria-label="북마크" aria-pressed="${bm}">${bm ? "★" : "☆"}</button>
           </div>
           <h2 class="card-title">${esc(sum)}</h2>
           ${origHtml}
@@ -1427,7 +1621,7 @@
               <span class="badge cafe-b">코디 참고</span>
               <span class="badge">${esc(item.cat === "하의" ? "바지" : item.cat)}</span>
             </div>
-            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="outfit" data-bm-id="${item.id}" type="button" aria-label="북마크">${bm ? "★" : "☆"}</button>
+            <button class="star-btn ${bm ? "on" : ""}" data-bm-kind="outfit" data-bm-id="${item.id}" type="button" aria-label="북마크" aria-pressed="${bm}">${bm ? "★" : "☆"}</button>
           </div>
           <h2 class="card-title">${esc(sum)}</h2>
           <details class="orig"><summary>원문 제품명·메모 보기</summary><div class="orig-body"><b>${esc(item.name)}</b><br>${esc(item.memo)}</div></details>
@@ -1479,48 +1673,80 @@
     });
   }
 
+  function renderGroupTiles() {
+    catRow.className = "tile-grid";
+    catRow.innerHTML = GROUPS.map(g => {
+      const on = activeGroup === g.id;
+      const label = g.short || g.name;
+      return `<button class="cat-tile ${on ? "active" : ""}" data-group="${esc(g.id)}" type="button" aria-pressed="${on}" aria-label="${esc(g.name)} ${g.n}건"><span class="tile-icon" aria-hidden="true">${esc(g.icon)}</span><span class="tile-label">${esc(label)}</span><span class="tile-count">${g.n}</span></button>`;
+    }).join("");
+    catRow.querySelectorAll(".cat-tile").forEach(b => {
+      b.addEventListener("click", () => {
+        activeGroup = b.dataset.group;
+        activeSub = "all";
+        chooserOpen = false;
+        pageLimit = 30;
+        render();
+      });
+    });
+  }
+
+  function renderSubChips(g) {
+    let subHtml = `<button class="chip sub-chip ${activeSub === "all" ? "active" : ""}" data-sub="all" type="button" aria-pressed="${activeSub === "all"}">전체 <span class="cnt">${g.n}</span></button>`;
+    subHtml += g.subs.map(s => {
+      const on = activeSub === s.name;
+      return `<button class="chip sub-chip ${on ? "active" : ""}" data-sub="${esc(s.name)}" type="button" aria-pressed="${on}">${esc(s.name)} <span class="cnt">${s.n}</span></button>`;
+    }).join("");
+    subRow.innerHTML = subHtml;
+    subRow.querySelectorAll(".sub-chip").forEach(b => {
+      b.addEventListener("click", () => {
+        activeSub = b.dataset.sub;
+        pageLimit = 30;
+        render();
+      });
+    });
+    const act = subRow.querySelector(".sub-chip.active");
+    if (act && typeof act.scrollIntoView === "function") {
+      try { act.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+    }
+  }
+
   function renderTips() {
     filterArea.style.display = "block";
     catBrowser.style.display = searchQuery ? "none" : "block";
-    catHeadTitle.textContent = "분류 — 대분류를 누르면 소분류가 펼쳐져요";
-    if (searchQuery) {
-      subWrap.style.display = "none";
-    } else {
-      let catHtml = `<button class="chip cat-chip ${activeGroup === "all" ? "active" : ""}" data-group="all" type="button" aria-pressed="${activeGroup === "all"}">전체 <span class="cnt">${TIPS.length}</span></button>`;
-      catHtml += GROUPS.map(g => {
-        const on = activeGroup === g.id;
-        return `<button class="chip cat-chip ${on ? "active" : ""}" data-group="${esc(g.id)}" type="button" aria-pressed="${on}"><span class="hi">${esc(g.icon)}</span>${esc(g.short)} <span class="cnt">${g.n}</span></button>`;
-      }).join("");
-      catRow.innerHTML = catHtml;
-      catRow.querySelectorAll(".cat-chip").forEach(b => {
-        b.addEventListener("click", () => {
-          activeGroup = b.dataset.group;
-          activeSub = "all";
-          pageLimit = 30;
-          render();
-        });
-      });
 
-      if (activeGroup !== "all" && GROUP_BY_ID[activeGroup]) {
-        const g = GROUP_BY_ID[activeGroup];
-        subWrap.style.display = "block";
-        crumb.innerHTML = `<span class="crumb-tag">선택</span><span class="crumb-grp">${esc(g.icon)} ${esc(g.name)}</span><span class="sep">›</span><span class="cur">${activeSub === "all" ? "전체" : esc(activeSub)}</span>`;
-        let subHtml = `<button class="chip sub-chip ${activeSub === "all" ? "active" : ""}" data-sub="all" type="button" aria-pressed="${activeSub === "all"}">전체 <span class="cnt">${g.n}</span></button>`;
-        subHtml += g.subs.map(s => {
-          const on = activeSub === s.name;
-          return `<button class="chip sub-chip ${on ? "active" : ""}" data-sub="${esc(s.name)}" type="button" aria-pressed="${on}">${esc(s.name)} <span class="cnt">${s.n}</span></button>`;
-        }).join("");
-        subRow.innerHTML = subHtml;
-        subRow.querySelectorAll(".sub-chip").forEach(b => {
-          b.addEventListener("click", () => {
-            activeSub = b.dataset.sub;
-            pageLimit = 30;
-            render();
-          });
-        });
-      } else {
-        subWrap.style.display = "none";
-      }
+    if (searchQuery) {
+      catChooser.style.display = "none";
+      catBar.style.display = "none";
+      subWrap.style.display = "none";
+    } else if (activeGroup === "all") {
+      // 첫 화면: 3열 아이콘 타일 그리드 (15개)
+      catChooser.style.display = "block";
+      catBar.style.display = "none";
+      subWrap.style.display = "none";
+      catHeadTitle.textContent = "상황별 분류 · 눌러서 찾기";
+      allBtn.style.display = "inline-flex";
+      allBtn.textContent = `✓ 전체 ${TIPS.length}`;
+      allBtn.classList.add("active");
+      renderGroupTiles();
+    } else if (chooserOpen || !GROUP_BY_ID[activeGroup]) {
+      // 분류 바꾸기: 타일 그리드를 다시 펼침
+      catChooser.style.display = "block";
+      catBar.style.display = "none";
+      subWrap.style.display = "none";
+      catHeadTitle.textContent = "분류 바꾸기 · 눌러서 선택";
+      allBtn.style.display = "inline-flex";
+      allBtn.textContent = `전체 ${TIPS.length}`;
+      allBtn.classList.remove("active");
+      renderGroupTiles();
+    } else {
+      // 선택 후: 한 줄 분류 바 + 가로 소분류 칩
+      const g = GROUP_BY_ID[activeGroup];
+      catChooser.style.display = "none";
+      catBar.style.display = "flex";
+      subWrap.style.display = "block";
+      catBarCurrent.innerHTML = `<span class="cbc-icon" aria-hidden="true">${esc(g.icon)}</span><b>${esc(g.name)}</b><span class="cbc-count">${g.n}건</span>`;
+      renderSubChips(g);
     }
 
     let filtered = TIPS.filter(t => {
@@ -1584,8 +1810,12 @@
   function renderOutfits() {
     filterArea.style.display = "block";
     catBrowser.style.display = searchQuery ? "none" : "block";
+    catChooser.style.display = "block";
+    catBar.style.display = "none";
     subWrap.style.display = "none";
+    allBtn.style.display = "none";
     catHeadTitle.textContent = "착장 종류 — 눌러서 빠르게 찾아보세요";
+    catRow.className = "tile-grid outfit-grid";
     catRow.innerHTML = OUTFIT_FILTERS.map(f => {
       const cnt = f.key === "전체" ? OUTFITS.length : OUTFITS.filter(o => o.cat === f.key).length;
       const on = activeOutfitCat === f.key;
