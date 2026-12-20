@@ -189,7 +189,7 @@
     box-shadow: var(--shadow);
   }
 
-  /* ── 분류 탐색: 3열 아이콘 타일 그리드 → 선택하면 한 줄 바 + 가로 소분류 칩 ── */
+  /* ── 분류 탐색: 3열 아이콘 타일 그리드 → 선택하면 한 줄 바 + 2열 소분류 그리드(전체 한눈에) ── */
   .cat-browser {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -357,21 +357,17 @@
     flex: 0 0 auto;
   }
   .sub-wrap { margin-top: 8px; min-width: 0; }
+  /* 소분류: 가로 스크롤 없이 한눈에 전부 보이는 그리드 (모바일 2열 · ≥680px 4열) */
   .sub-scroll {
-    display: flex;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 4px 6px;
-    margin: 0 -4px;
+    padding: 4px 0 2px;
+    margin: 0;
     min-width: 0;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
   }
-  .sub-scroll::-webkit-scrollbar { display: none; }
   @media (min-width: 680px) {
-    .sub-scroll { flex-wrap: wrap; overflow-x: visible; }
+    .sub-scroll { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .chip {
     display: inline-flex;
@@ -401,7 +397,19 @@
     color: var(--muted);
     margin-left: 1px;
   }
-  .sub-chip { background: var(--surface); }
+  .sub-chip {
+    background: var(--surface);
+    width: 100%;
+    min-width: 0;
+    padding: 8px 8px;
+    border-radius: 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .sub-chip .cnt { flex: 0 0 auto; }
   .sub-chip.active {
     background: var(--warm);
     border-color: var(--warm);
@@ -795,7 +803,7 @@
 </style>
 </head>
 <body>
-<!-- 꿀팁·착장 모음집 v2.0 -->
+<!-- 꿀팁·착장 모음집 v2.1 -->
 <div class="wrap">
   <header>
     <div class="title-row">
